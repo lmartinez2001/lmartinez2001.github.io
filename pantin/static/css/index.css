@@ -1,0 +1,512 @@
+:root {
+  /* Pantin paper palette (Okabe-Ito, colour-blind safe — paper/inkscape/pantin.gpl) */
+  --pantin-primary: #0072B2;      /* primary: ours / highlights */
+  --pantin-secondary: #D55E00;    /* secondary: lines and warm accent text */
+  --pantin-fill: #E69F00;         /* fill: warm highlight areas */
+  --pantin-sky: #56B4E9;          /* Okabe-Ito sky blue */
+  --pantin-green: #009E73;        /* Okabe-Ito bluish green */
+  --pantin-purple: #CC79A7;       /* Okabe-Ito reddish purple */
+
+  --soft-primary: #EDF6FC;
+  --soft-secondary: #FDF3EC;
+  --soft-fill: #FEF8EA;
+  --soft-green: #EAF7F3;
+
+  --gradient-brand: linear-gradient(90deg, var(--pantin-primary), var(--pantin-fill), var(--pantin-secondary));
+
+  /* Neutral UI tokens (FILTR design system) */
+  --ink: #17202A;
+  --muted: #66717C;
+  --grid: #E6EAF0;
+  --text-primary: #1e293b;
+  --text-body: #334155;
+  --text-secondary: #64748b;
+  --background-secondary: #f8fafc;
+  --background-accent: #f1f5f9;
+  --border-color: #e2e8f0;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --radius: 12px;
+  --radius-lg: 16px;
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-primary);
+  line-height: 1.6;
+  font-size: 16px;
+  background: white;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--pantin-primary);
+  text-decoration: none;
+}
+
+.primary-text { color: var(--pantin-primary) !important; }
+.secondary-text { color: var(--pantin-secondary) !important; }
+.fill-text { color: var(--pantin-fill) !important; }
+.green-text { color: var(--pantin-green) !important; }
+
+.container {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.has-text-centered {
+  text-align: center;
+}
+
+.smallcaps {
+  font-variant-caps: small-caps;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Hero ---------- */
+
+.hero-body {
+  padding: 5rem 1.5rem 2.25rem;
+}
+
+.publication-title {
+  max-width: 860px;
+  margin: 0 auto 1.75rem;
+  color: var(--text-primary);
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.publication-authors {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.publication-authors a.author-highlight {
+  color: var(--pantin-primary);
+  font-weight: 700;
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0 2px;
+  transition: background-size 0.25s ease;
+}
+
+.publication-authors a.author-highlight:hover {
+  background-size: 100% 2px;
+}
+
+.author-block {
+  display: inline-block;
+  margin: 0 0.45rem;
+}
+
+.author-block sup {
+  font-size: 0.7em;
+  margin-left: 1px;
+  color: var(--text-secondary);
+}
+
+.author-note {
+  margin-top: 0.25rem;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.publication-affiliation {
+  margin-top: 0.4rem;
+  color: var(--text-secondary);
+  font-size: 1.02rem;
+}
+
+.publication-affiliation span + span {
+  margin-left: 1.15rem;
+}
+
+.publication-contact {
+  margin-top: 0.35rem;
+  font-family: 'SF Mono', 'Monaco', 'Cascadia Code', 'Roboto Mono', monospace;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.publication-contact a {
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+}
+
+.publication-contact a:hover {
+  color: var(--pantin-primary);
+}
+
+.publication-venue {
+  display: inline-block;
+  margin-top: 1.15rem;
+  padding: 0.32rem 1.05rem;
+  border-radius: 999px;
+  background: rgb(0 114 178 / 0.10);
+  color: var(--pantin-primary);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.publication-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-top: 1.75rem;
+}
+
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.62rem 1.25rem;
+  border-radius: var(--radius);
+  background: var(--text-primary);
+  color: white;
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition);
+}
+
+.btn-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  background: var(--pantin-primary);
+  color: white;
+}
+
+.btn-pill.is-soon {
+  background: var(--background-accent);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  box-shadow: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.btn-pill .soon-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.18rem 0.45rem;
+  border-radius: 999px;
+  background: rgb(213 94 0 / 0.12);
+  color: var(--pantin-secondary);
+}
+
+.hf-logo {
+  display: block;
+  width: 1.25em;
+  height: 1.25em;
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  padding: 3.5rem 1.5rem;
+}
+
+.section + .section {
+  border-top: 1px solid var(--grid);
+}
+
+.section-title {
+  position: relative;
+  margin: 0 0 2.25rem;
+  padding-bottom: 0.9rem;
+  color: var(--text-primary);
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 64px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--gradient-brand);
+  transform: translateX(-50%);
+}
+
+.prose {
+  max-width: 46rem;
+  margin-left: auto;
+  margin-right: auto;
+  color: var(--text-body);
+  font-size: 1.075rem;
+  line-height: 1.75;
+}
+
+.prose p {
+  margin: 0;
+}
+
+.prose p + p {
+  margin-top: 1.1rem;
+}
+
+.prose strong {
+  color: var(--text-primary);
+}
+
+.tldr {
+  margin-bottom: 3rem;
+  padding: 1.15rem 1.4rem 1.25rem;
+  border-left: 4px solid var(--pantin-primary);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--soft-primary);
+  color: var(--text-primary);
+}
+
+.tldr-label {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--pantin-primary);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.notice-card {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.75rem 1.85rem;
+  border: 1px dashed var(--pantin-primary);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--soft-primary) 0%, #ffffff 55%, var(--soft-fill) 100%);
+  text-align: center;
+}
+
+.notice-eyebrow {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.22rem 0.7rem;
+  border-radius: 999px;
+  background: rgb(213 94 0 / 0.12);
+  color: var(--pantin-secondary);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.notice-card h3 {
+  margin: 0.25rem 0 0.6rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.notice-card p {
+  margin: 0 auto;
+  max-width: 38rem;
+  color: var(--text-body);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+/* ---------- BibTeX ---------- */
+
+.bibtex-wrap {
+  max-width: 46rem;
+  margin: 0 auto;
+}
+
+.bibtex-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.bibtex-header .section-title {
+  margin: 0;
+  text-align: left;
+}
+
+.bibtex-header .section-title::after {
+  left: 0;
+  transform: none;
+}
+
+pre {
+  margin: 0;
+  padding: 1.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  background: var(--background-accent);
+  font-size: 0.9rem;
+  overflow-x: auto;
+}
+
+code {
+  color: var(--text-primary);
+  font-family: 'SF Mono', 'Monaco', 'Cascadia Code', 'Roboto Mono', monospace;
+}
+
+.copy-bibtex-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--text-primary);
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.copy-bibtex-btn:hover {
+  background: var(--pantin-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.copy-bibtex-btn.copied {
+  background: var(--pantin-green);
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  padding: 2.5rem 1.5rem;
+  border-top: 1px solid var(--border-color);
+  background: var(--background-secondary);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.footer p {
+  margin: 0;
+}
+
+.footer p + p {
+  margin-top: 0.5rem;
+}
+
+.footer a {
+  color: var(--pantin-primary);
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Scroll to top ---------- */
+
+.scroll-to-top {
+  position: fixed;
+  right: 2rem;
+  bottom: 2rem;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 50%;
+  background: var(--text-primary);
+  color: white;
+  font-size: 1.1rem;
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+}
+
+.scroll-to-top:hover {
+  background: var(--pantin-primary);
+  transform: translateY(-3px);
+}
+
+.scroll-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ---------- Responsive ---------- */
+
+@media screen and (max-width: 768px) {
+  .hero-body {
+    padding: 3.25rem 1rem 1.75rem;
+  }
+
+  .publication-title {
+    font-size: 2.1rem;
+  }
+
+  .publication-authors {
+    font-size: 1.05rem;
+  }
+
+  .publication-affiliation span {
+    display: block;
+  }
+
+  .publication-affiliation span + span {
+    margin-left: 0;
+    margin-top: 0.15rem;
+  }
+
+  .section {
+    padding: 2.5rem 1rem;
+  }
+
+  .section-title {
+    font-size: 1.6rem;
+  }
+
+  .prose {
+    font-size: 1rem;
+  }
+
+  .scroll-to-top {
+    right: 1rem;
+    bottom: 1rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .publication-title {
+    font-size: 1.75rem;
+  }
+
+  .btn-pill {
+    font-size: 0.875rem;
+    padding: 0.55rem 1rem;
+  }
+}

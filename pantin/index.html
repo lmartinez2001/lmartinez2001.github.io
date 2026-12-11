@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="title"
+    content="PANTIN: Predicting 3D Articulations From Continuous Representations | Louis Martinez, Maks Ovsjanikov">
+  <meta name="description"
+    content="Pantin recovers rigid articulated parts, kinematic trees, joint axes, and motion limits from a single static 3D shape using geometry alone.">
+  <meta name="keywords"
+    content="3D Articulated Objects, Kinematic Tree, Representation Learning, Contrastive Learning, 3D Computer Vision">
+  <meta name="author" content="Louis Martinez, Maks Ovsjanikov">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+
+  <link rel="canonical" href="https://lmartinez2001.github.io/pantin/">
+  <link rel="icon" type="image/webp" href="../static/me.webp">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Pantin">
+  <meta property="og:title" content="PANTIN: Predicting 3D Articulations From Continuous Representations">
+  <meta property="og:description"
+    content="Recovering articulated parts, kinematic trees, joint axes, and motion limits from a single static 3D pose using geometry alone.">
+  <meta property="og:url" content="https://lmartinez2001.github.io/pantin/">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@louis_m01">
+  <meta name="twitter:title" content="PANTIN: Predicting 3D Articulations From Continuous Representations">
+  <meta name="twitter:description"
+    content="Recovering articulated parts, kinematic trees, joint axes, and motion limits from a single static 3D pose using geometry alone.">
+
+  <meta name="theme-color" content="#0072B2">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <title>PANTIN: Predicting 3D Articulations From Continuous Representations</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+
+  <script defer src="static/js/index.js"></script>
+
+  <!-- Cloudflare Web Analytics -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token": "447cda4250384732a7891225ed914cc6"}'></script>
+</head>
+
+<body>
+
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up" aria-hidden="true"></i>
+  </button>
+
+  <main id="main-content">
+
+    <!-- ============ Hero ============ -->
+    <section class="hero">
+      <div class="hero-body">
+        <div class="container has-text-centered">
+          <h1 class="publication-title"><span class="smallcaps">Pantin</span>: Predicting 3D Articulations From Continuous Representations</h1>
+
+          <div class="publication-authors">
+            <span class="author-block">
+              <a class="author-highlight" href="https://lmartinez2001.github.io/" target="_blank" rel="noopener noreferrer">Louis Martinez</a><sup>1,*</sup>
+            </span>
+            <span class="author-block">
+              <a class="author-highlight" href="https://www.lix.polytechnique.fr/~maks/" target="_blank" rel="noopener noreferrer">Maks Ovsjanikov</a><sup>2</sup>
+            </span>
+          </div>
+
+          <div class="author-note"><sup>*</sup>Work done while at LIX.</div>
+
+          <div class="publication-affiliation">
+            <span><sup>1</sup>Lamarck Labs</span>
+            <span><sup>2</sup>LIX, &Eacute;cole Polytechnique, IP Paris</span>
+          </div>
+
+          <div class="publication-contact">
+            <a href="mailto:lmartinez@lamarcklabs.com">lmartinez@lamarcklabs.com</a>
+          </div>
+
+          <div class="publication-venue">Preprint &middot; Coming Soon</div>
+
+          <div class="publication-links">
+            <span class="btn-pill is-soon" aria-disabled="true">
+              <i class="ai ai-arxiv" aria-hidden="true"></i>
+              <span>Paper</span>
+              <span class="soon-tag">Soon</span>
+            </span>
+            <span class="btn-pill is-soon" aria-disabled="true">
+              <i class="fab fa-github" aria-hidden="true"></i>
+              <span>Code</span>
+              <span class="soon-tag">Soon</span>
+            </span>
+            <span class="btn-pill is-soon" aria-disabled="true">
+              <img src="../static/hf-logo.svg" alt="" class="hf-logo">
+              <span>Checkpoints</span>
+              <span class="soon-tag">Soon</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Placeholder notice ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="notice-card">
+          <span class="notice-eyebrow">Project Page Under Construction</span>
+          <h3>Full interactive demos, paper, code, and checkpoints coming shortly</h3>
+          <p>
+            This page is a placeholder for <strong><span class="smallcaps">Pantin</span></strong>.
+            The arXiv preprint, pretrained checkpoints, open-source codebase, and interactive visualizations
+            will be published here very soon.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TL;DR + Abstract ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="prose">
+          <div class="tldr">
+            <span class="tldr-label">TL;DR</span>
+            <p>
+              <strong><span class="smallcaps">Pantin</span></strong> learns a continuous articulation-aware 3D
+              feature field by seeing pairs of poses only during training, and recovers articulated parts,
+              nested kinematic trees, joint axes, and inspectable motion limits from a single static pose
+              using geometry alone.
+            </p>
+          </div>
+
+          <h2 class="section-title">Abstract</h2>
+          <p>
+            Predicting the kinematics of objects from a single static pose is an ambiguous problem. When it
+            stands still, a closet door may slide or swing. Recent methods resolve this ambiguity with the
+            semantic knowledge of Vision-Language Models (VLMs), which look at the objects through rendered
+            views. In this paper, we ask how much of the articulated structure can be recovered from 3D
+            geometry alone. To address this question, we present Pantin, an encoder that sees motion only
+            during training, through a contrastive objective on two poses of the same object. Two points that
+            move together get similar features, while the features of two parts drift apart with the number
+            of joints between them. At test time, Pantin derives all the kinematic properties of an object
+            from a single static shape. Features are clustered to recover the articulated parts, joints are
+            read from a predicted twist field, and motion limits from a barrier function that can be plotted
+            and inspected. Given the number of parts, Pantin recovers parts more accurately than geometry-only
+            baselines on three benchmarks, and competes with VLM-guided models on this task. On nested moving
+            parts, it captures the kinematic structure more accurately than both. Pantin also generalizes to
+            real-world data such as back-projected Gaussian splats without retraining, and its features split
+            an object into finer parts along its kinematic chain.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BibTeX ============ -->
+    <section class="section" id="BibTeX">
+      <div class="container">
+        <div class="bibtex-wrap">
+          <div class="bibtex-header">
+            <h2 class="section-title">BibTeX</h2>
+            <button class="copy-bibtex-btn" type="button" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+              <i class="fas fa-copy" aria-hidden="true"></i>
+              <span class="copy-text">Copy</span>
+            </button>
+          </div>
+          <pre id="bibtex-code"><code>@article{martinez2026pantin,
+  title   = {Pantin: Predicting 3D Articulations From Continuous Representations},
+  author  = {Louis Martinez and Maks Ovsjanikov},
+  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  year    = {2026},
+  url     = {https://lmartinez2001.github.io/pantin}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <p>
+          <a href="https://lmartinez2001.github.io/">Louis Martinez</a> &middot;
+          Built in the style of <a href="https://filtr-topology.github.io/" target="_blank" rel="noopener noreferrer">FILTR</a>.
+        </p>
+        <p>
+          Anonymous website statistics are collected using Cloudflare Web Analytics. No personal data is collected.
+        </p>
+      </div>
+    </footer>
+  </main>
+
+</body>
+
+</html>
