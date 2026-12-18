@@ -1,0 +1,2778 @@
+{
+  "objects": [
+    {
+      "id": "lw_fridge",
+      "uid": "Refrigerator049",
+      "benchmark": "lightwheel",
+      "benchmark_label": "Lightwheel",
+      "title": "Bottom-Freezer Refrigerator",
+      "subtitle": "Hinged fridge door + 2 freezer drawers (Pantin 1.00 gIoU vs Particulate fused door/freezer)",
+      "giou_ours": 1.0,
+      "glb": "gallery/gallery_lw_fridge.glb",
+      "normalization": {
+        "z_to_y": true,
+        "center_yup": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.111111,
+        "bounds_min": [
+          -0.44272,
+          -1.0,
+          -0.4796
+        ],
+        "bounds_max": [
+          0.44272,
+          1.0,
+          0.4796
+        ]
+      },
+      "camera": {
+        "position": [
+          1.85,
+          0.95,
+          2.55
+        ],
+        "target": [
+          0.0,
+          -0.05,
+          0.0
+        ],
+        "fov": 36
+      },
+      "fk_max_vertex_err": {
+        "gt": 1e-06,
+        "ours": 0.0,
+        "part": 1e-06
+      },
+      "modes": {
+        "ours": {
+          "label": "Pantin",
+          "num_parts": 4,
+          "joints": [
+            {
+              "id": 0,
+              "name": "body",
+              "node": "patch_0",
+              "nodes": [
+                "patch_0",
+                "patch_4"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "fixed",
+              "axis": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.0
+              ],
+              "color": "#D9A520"
+            },
+            {
+              "id": 1,
+              "name": "part_1",
+              "node": "patch_1",
+              "nodes": [
+                "patch_1",
+                "patch_2",
+                "patch_3"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "prismatic",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.000217,
+                0.607984
+              ],
+              "color": "#0072B2"
+            },
+            {
+              "id": 2,
+              "name": "part_2",
+              "node": "patch_8",
+              "nodes": [
+                "patch_8",
+                "patch_9"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "prismatic",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.005689,
+                0.513585
+              ],
+              "color": "#009E73"
+            },
+            {
+              "id": 3,
+              "name": "part_3",
+              "node": "patch_5",
+              "nodes": [
+                "patch_5",
+                "patch_6",
+                "patch_7"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "revolute",
+              "axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "pivot": [
+                0.319203,
+                0.363975,
+                0.236415
+              ],
+              "range": [
+                -0.13906,
+                1.551684
+              ],
+              "color": "#D55E00"
+            }
+          ]
+        },
+        "particulate": {
+          "label": "Particulate",
+          "num_parts": 6,
+          "joints": [
+            {
+              "id": 0,
+              "name": "part_0",
+              "node": "patch_1",
+              "nodes": [
+                "patch_1"
+              ],
+              "parent": 5,
+              "depth": 1,
+              "type": "prismatic",
+              "axis": [
+                0.001012,
+                0.001119,
+                0.999999
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                -0.002004,
+                0.481069
+              ],
+              "color": "#7A3E9D"
+            },
+            {
+              "id": 1,
+              "name": "part_1",
+              "node": "patch_2",
+              "nodes": [
+                "patch_2"
+              ],
+              "parent": 5,
+              "depth": 1,
+              "type": "prismatic",
+              "axis": [
+                0.000799,
+                0.001478,
+                0.999999
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.001052,
+                0.436365
+              ],
+              "color": "#0072B2"
+            },
+            {
+              "id": 2,
+              "name": "part_2",
+              "node": "patch_8",
+              "nodes": [
+                "patch_8"
+              ],
+              "parent": 5,
+              "depth": 1,
+              "type": "prismatic",
+              "axis": [
+                0.000243,
+                0.00055,
+                1.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                -0.000366,
+                0.468397
+              ],
+              "color": "#009E73"
+            },
+            {
+              "id": 3,
+              "name": "part_3",
+              "node": "patch_5",
+              "nodes": [
+                "patch_5"
+              ],
+              "parent": 5,
+              "depth": 1,
+              "type": "prismatic",
+              "axis": [
+                0.002251,
+                0.001649,
+                0.999996
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.000823,
+                0.42501
+              ],
+              "color": "#56B4E9"
+            },
+            {
+              "id": 4,
+              "name": "part_4",
+              "node": "patch_3",
+              "nodes": [
+                "patch_3",
+                "patch_6"
+              ],
+              "parent": 5,
+              "depth": 1,
+              "type": "revolute",
+              "axis": [
+                0.000548,
+                1.0,
+                0.000667
+              ],
+              "pivot": [
+                0.429232,
+                -0.000457,
+                0.332894
+              ],
+              "range": [
+                -0.000377,
+                1.867156
+              ],
+              "color": "#D55E00"
+            },
+            {
+              "id": 5,
+              "name": "body",
+              "node": "patch_0",
+              "nodes": [
+                "patch_0",
+                "patch_4",
+                "patch_7",
+                "patch_9"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "fixed",
+              "axis": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.0
+              ],
+              "color": "#D9A520"
+            }
+          ]
+        },
+        "gt": {
+          "label": "Ground Truth",
+          "num_parts": 4,
+          "joints": [
+            {
+              "id": 0,
+              "name": "body",
+              "node": "patch_0",
+              "nodes": [
+                "patch_0"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "fixed",
+              "axis": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.0
+              ],
+              "color": "#D9A520"
+            },
+            {
+              "id": 1,
+              "name": "part_1",
+              "node": "patch_1",
+              "nodes": [
+                "patch_1",
+                "patch_2",
+                "patch_3"
+              ],
+              "parent": 0,
+              "depth": 1,
+              "type": "prismatic",
+              "axis": [
+                -0.0,
+                0.0,
+                1.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.498063
+              ],
+              "color": "#0072B2"
+            },
+            {
+              "id": 2,
+              "name": "part_2",
+              "node": "patch_4",
+              "nodes": [
+                "patch_4",
+                "patch_5",
+                "patch_6",
+                "patch_7"
+              ],
+              "parent": 0,
+              "depth": 1,
+              "type": "revolute",
+              "axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "pivot": [
+                0.416384,
+                -0.0,
+                0.396717
+              ],
+              "range": [
+                0.0,
+                1.570796
+              ],
+              "color": "#D55E00"
+            },
+            {
+              "id": 3,
+              "name": "part_3",
+              "node": "patch_8",
+              "nodes": [
+                "patch_8",
+                "patch_9"
+              ],
+              "parent": 0,
+              "depth": 1,
+              "type": "prismatic",
+              "axis": [
+                -0.0,
+                0.0,
+                1.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.498063
+              ],
+              "color": "#009E73"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "lw_oven",
+      "uid": "Oven041",
+      "benchmark": "lightwheel",
+      "benchmark_label": "Lightwheel",
+      "title": "Built-In Wall Oven",
+      "subtitle": "Drop-down oven door, sliding wire rack & control knobs (Particulate misses rack & knobs)",
+      "giou_ours": 0.912,
+      "glb": "gallery/gallery_lw_oven.glb",
+      "normalization": {
+        "z_to_y": true,
+        "center_yup": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.111111,
+        "bounds_min": [
+          -1.0,
+          -0.95555,
+          -0.77108
+        ],
+        "bounds_max": [
+          1.0,
+          0.95555,
+          0.77108
+        ]
+      },
+      "camera": {
+        "position": [
+          1.95,
+          1.05,
+          2.45
+        ],
+        "target": [
+          0.0,
+          -0.05,
+          0.0
+        ],
+        "fov": 36
+      },
+      "fk_max_vertex_err": {
+        "gt": 1e-06,
+        "ours": 1e-06,
+        "part": 2e-06
+      },
+      "modes": {
+        "ours": {
+          "label": "Pantin",
+          "num_parts": 5,
+          "joints": [
+            {
+              "id": 0,
+              "name": "body",
+              "node": "patch_0",
+              "nodes": [
+                "patch_0",
+                "patch_4"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "fixed",
+              "axis": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.0
+              ],
+              "color": "#D9A520"
+            },
+            {
+              "id": 1,
+              "name": "part_1",
+              "node": "patch_1",
+              "nodes": [
+                "patch_1"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "revolute",
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.008103,
+                -0.967061,
+                0.682246
+              ],
+              "range": [
+                0.003137,
+                1.585093
+              ],
+              "color": "#0072B2"
+            },
+            {
+              "id": 2,
+              "name": "part_2",
+              "node": "patch_5",
+              "nodes": [
+                "patch_5"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "prismatic",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                -0.123974,
+                0.500398
+              ],
+              "color": "#D55E00"
+            },
+            {
+              "id": 3,
+              "name": "part_3",
+              "node": "patch_2",
+              "nodes": [
+                "patch_2"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "revolute",
+              "axis": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "pivot": [
+                0.324676,
+                0.637177,
+                0.649757
+              ],
+              "range": [
+                0.0,
+                0.0
+              ],
+              "color": "#009E73"
+            },
+            {
+              "id": 4,
+              "name": "part_4",
+              "node": "patch_3",
+              "nodes": [
+                "patch_3"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "prismatic",
+              "axis": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.0
+              ],
+              "color": "#7A3E9D"
+            }
+          ]
+        },
+        "particulate": {
+          "label": "Particulate",
+          "num_parts": 2,
+          "joints": [
+            {
+              "id": 0,
+              "name": "part_0",
+              "node": "patch_1",
+              "nodes": [
+                "patch_1"
+              ],
+              "parent": 1,
+              "depth": 1,
+              "type": "revolute",
+              "axis": [
+                0.999999,
+                0.000849,
+                0.001077
+              ],
+              "pivot": [
+                -2.7e-05,
+                -0.77015,
+                0.631982
+              ],
+              "range": [
+                -0.005567,
+                1.580956
+              ],
+              "color": "#0072B2"
+            },
+            {
+              "id": 1,
+              "name": "body",
+              "node": "patch_0",
+              "nodes": [
+                "patch_0",
+                "patch_2",
+                "patch_3",
+                "patch_4",
+                "patch_5"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "fixed",
+              "axis": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.0
+              ],
+              "color": "#D9A520"
+            }
+          ]
+        },
+        "gt": {
+          "label": "Ground Truth",
+          "num_parts": 5,
+          "joints": [
+            {
+              "id": 0,
+              "name": "body",
+              "node": "patch_0",
+              "nodes": [
+                "patch_0"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "fixed",
+              "axis": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.0
+              ],
+              "color": "#D9A520"
+            },
+            {
+              "id": 1,
+              "name": "part_1",
+              "node": "patch_1",
+              "nodes": [
+                "patch_1"
+              ],
+              "parent": 0,
+              "depth": 1,
+              "type": "revolute",
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                -0.941889,
+                0.632679
+              ],
+              "range": [
+                0.0,
+                1.15
+              ],
+              "color": "#0072B2"
+            },
+            {
+              "id": 2,
+              "name": "part_2",
+              "node": "patch_2",
+              "nodes": [
+                "patch_2"
+              ],
+              "parent": 0,
+              "depth": 1,
+              "type": "revolute",
+              "axis": [
+                -0.0,
+                0.0,
+                -1.0
+              ],
+              "pivot": [
+                0.428213,
+                0.787024,
+                -0.0
+              ],
+              "range": [
+                0.0,
+                3.228859
+              ],
+              "color": "#009E73"
+            },
+            {
+              "id": 3,
+              "name": "part_3",
+              "node": "patch_3",
+              "nodes": [
+                "patch_3"
+              ],
+              "parent": 0,
+              "depth": 1,
+              "type": "revolute",
+              "axis": [
+                -0.0,
+                0.0,
+                -1.0
+              ],
+              "pivot": [
+                -0.445871,
+                0.787024,
+                0.0
+              ],
+              "range": [
+                0.0,
+                3.979351
+              ],
+              "color": "#7A3E9D"
+            },
+            {
+              "id": 4,
+              "name": "part_4",
+              "node": "patch_4",
+              "nodes": [
+                "patch_4",
+                "patch_5"
+              ],
+              "parent": 0,
+              "depth": 1,
+              "type": "prismatic",
+              "axis": [
+                -0.0,
+                0.0,
+                1.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                1.054602
+              ],
+              "color": "#D55E00"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "pn_double_oven",
+      "uid": "7179",
+      "benchmark": "partnet_test",
+      "benchmark_label": "PartNet-Mobility",
+      "title": "Double Wall Oven",
+      "subtitle": "2 drop-down doors + 3 sliding wire racks (mixed revolute + prismatic, 0.999 gIoU)",
+      "giou_ours": 0.999,
+      "glb": "gallery/gallery_pn_double_oven.glb",
+      "normalization": {
+        "z_to_y": true,
+        "center_yup": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.111111,
+        "bounds_min": [
+          -0.59668,
+          -1.0,
+          -0.69245
+        ],
+        "bounds_max": [
+          0.59668,
+          1.0,
+          0.69245
+        ]
+      },
+      "camera": {
+        "position": [
+          -2.35,
+          1.05,
+          2.15
+        ],
+        "target": [
+          0.0,
+          -0.05,
+          0.0
+        ],
+        "fov": 36
+      },
+      "fk_max_vertex_err": {
+        "gt": 1e-06,
+        "ours": 0.0,
+        "part": 1e-06
+      },
+      "modes": {
+        "ours": {
+          "label": "Pantin",
+          "num_parts": 6,
+          "joints": [
+            {
+              "id": 0,
+              "name": "part_0",
+              "node": "patch_0",
+              "nodes": [
+                "patch_0",
+                "patch_15",
+                "patch_16"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "revolute",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pivot": [
+                -0.421481,
+                0.042176,
+                -0.01978
+              ],
+              "range": [
+                0.000155,
+                1.573028
+              ],
+              "color": "#D55E00"
+            },
+            {
+              "id": 1,
+              "name": "body",
+              "node": "patch_1",
+              "nodes": [
+                "patch_1",
+                "patch_2",
+                "patch_3",
+                "patch_4",
+                "patch_6",
+                "patch_8",
+                "patch_10",
+                "patch_13",
+                "patch_17",
+                "patch_18"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "fixed",
+              "axis": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.0
+              ],
+              "color": "#D9A520"
+            },
+            {
+              "id": 2,
+              "name": "part_2",
+              "node": "patch_5",
+              "nodes": [
+                "patch_5",
+                "patch_14"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "revolute",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pivot": [
+                -0.479941,
+                -0.92364,
+                0.007335
+              ],
+              "range": [
+                -0.013123,
+                1.57821
+              ],
+              "color": "#0072B2"
+            },
+            {
+              "id": 3,
+              "name": "part_3",
+              "node": "patch_11",
+              "nodes": [
+                "patch_11",
+                "patch_12"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "prismatic",
+              "axis": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                -0.003861,
+                0.810864
+              ],
+              "color": "#7A3E9D"
+            },
+            {
+              "id": 4,
+              "name": "part_4",
+              "node": "patch_7",
+              "nodes": [
+                "patch_7"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "prismatic",
+              "axis": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.008979,
+                0.823694
+              ],
+              "color": "#56B4E9"
+            },
+            {
+              "id": 5,
+              "name": "part_5",
+              "node": "patch_9",
+              "nodes": [
+                "patch_9"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "prismatic",
+              "axis": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.002718,
+                0.810681
+              ],
+              "color": "#009E73"
+            }
+          ]
+        },
+        "particulate": {
+          "label": "Particulate",
+          "num_parts": 6,
+          "joints": [
+            {
+              "id": 0,
+              "name": "part_0",
+              "node": "patch_8",
+              "nodes": [
+                "patch_8",
+                "patch_9"
+              ],
+              "parent": 5,
+              "depth": 1,
+              "type": "prismatic",
+              "axis": [
+                -1.0,
+                0.000898,
+                5.6e-05
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.002413,
+                0.707837
+              ],
+              "color": "#009E73"
+            },
+            {
+              "id": 1,
+              "name": "part_1",
+              "node": "patch_1",
+              "nodes": [
+                "patch_1",
+                "patch_13",
+                "patch_14"
+              ],
+              "parent": 5,
+              "depth": 1,
+              "type": "revolute",
+              "axis": [
+                -0.00022,
+                0.001045,
+                0.999999
+              ],
+              "pivot": [
+                -0.475877,
+                -0.971892,
+                0.000911
+              ],
+              "range": [
+                -0.000608,
+                1.580604
+              ],
+              "color": "#0072B2"
+            },
+            {
+              "id": 2,
+              "name": "part_2",
+              "node": "patch_2",
+              "nodes": [
+                "patch_2",
+                "patch_10",
+                "patch_11"
+              ],
+              "parent": 5,
+              "depth": 1,
+              "type": "prismatic",
+              "axis": [
+                -1.0,
+                0.000877,
+                -0.000429
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.00206,
+                0.707481
+              ],
+              "color": "#7A3E9D"
+            },
+            {
+              "id": 3,
+              "name": "part_3",
+              "node": "patch_3",
+              "nodes": [
+                "patch_3",
+                "patch_6",
+                "patch_7"
+              ],
+              "parent": 5,
+              "depth": 1,
+              "type": "prismatic",
+              "axis": [
+                -1.0,
+                0.000476,
+                -0.00035
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.000872,
+                0.708055
+              ],
+              "color": "#56B4E9"
+            },
+            {
+              "id": 4,
+              "name": "part_4",
+              "node": "patch_15",
+              "nodes": [
+                "patch_15",
+                "patch_17"
+              ],
+              "parent": 5,
+              "depth": 1,
+              "type": "revolute",
+              "axis": [
+                -0.000386,
+                0.000876,
+                1.0
+              ],
+              "pivot": [
+                -0.470048,
+                0.131269,
+                -0.000296
+              ],
+              "range": [
+                0.000265,
+                1.585557
+              ],
+              "color": "#D55E00"
+            },
+            {
+              "id": 5,
+              "name": "body",
+              "node": "patch_0",
+              "nodes": [
+                "patch_0",
+                "patch_4",
+                "patch_5",
+                "patch_12",
+                "patch_16",
+                "patch_18"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "fixed",
+              "axis": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.0
+              ],
+              "color": "#D9A520"
+            }
+          ]
+        },
+        "gt": {
+          "label": "Ground Truth",
+          "num_parts": 6,
+          "joints": [
+            {
+              "id": 0,
+              "name": "body",
+              "node": "patch_0",
+              "nodes": [
+                "patch_0",
+                "patch_1",
+                "patch_2",
+                "patch_3",
+                "patch_4",
+                "patch_5"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "fixed",
+              "axis": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.0
+              ],
+              "color": "#D9A520"
+            },
+            {
+              "id": 1,
+              "name": "part_1",
+              "node": "patch_6",
+              "nodes": [
+                "patch_6",
+                "patch_7"
+              ],
+              "parent": 0,
+              "depth": 1,
+              "type": "prismatic",
+              "axis": [
+                -1.0,
+                -0.0,
+                -0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.694584
+              ],
+              "color": "#56B4E9"
+            },
+            {
+              "id": 2,
+              "name": "part_2",
+              "node": "patch_8",
+              "nodes": [
+                "patch_8",
+                "patch_9"
+              ],
+              "parent": 0,
+              "depth": 1,
+              "type": "prismatic",
+              "axis": [
+                -1.0,
+                -0.0,
+                -0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.694584
+              ],
+              "color": "#009E73"
+            },
+            {
+              "id": 3,
+              "name": "part_3",
+              "node": "patch_10",
+              "nodes": [
+                "patch_10",
+                "patch_11",
+                "patch_12"
+              ],
+              "parent": 0,
+              "depth": 1,
+              "type": "prismatic",
+              "axis": [
+                -1.0,
+                -0.0,
+                -0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.694584
+              ],
+              "color": "#7A3E9D"
+            },
+            {
+              "id": 4,
+              "name": "part_4",
+              "node": "patch_13",
+              "nodes": [
+                "patch_13",
+                "patch_14"
+              ],
+              "parent": 0,
+              "depth": 1,
+              "type": "revolute",
+              "axis": [
+                -0.0,
+                0.0,
+                1.0
+              ],
+              "pivot": [
+                -0.473893,
+                -0.968355,
+                -0.0
+              ],
+              "range": [
+                -0.0,
+                1.570796
+              ],
+              "color": "#0072B2"
+            },
+            {
+              "id": 5,
+              "name": "part_5",
+              "node": "patch_15",
+              "nodes": [
+                "patch_15",
+                "patch_16",
+                "patch_17",
+                "patch_18"
+              ],
+              "parent": 0,
+              "depth": 1,
+              "type": "revolute",
+              "axis": [
+                -0.0,
+                0.0,
+                1.0
+              ],
+              "pivot": [
+                -0.469575,
+                0.123866,
+                -0.0
+              ],
+              "range": [
+                -0.0,
+                1.570796
+              ],
+              "color": "#D55E00"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "pn_dresser",
+      "uid": "46549",
+      "benchmark": "partnet_test",
+      "benchmark_label": "PartNet-Mobility",
+      "title": "4-Drawer Chest",
+      "subtitle": "4 sculpted sliding drawers with clean prismatic limits",
+      "giou_ours": 0.953,
+      "glb": "gallery/gallery_pn_dresser.glb",
+      "normalization": {
+        "z_to_y": true,
+        "center_yup": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.111111,
+        "bounds_min": [
+          -0.74263,
+          -1.0,
+          -0.52174
+        ],
+        "bounds_max": [
+          0.74263,
+          1.0,
+          0.52174
+        ]
+      },
+      "camera": {
+        "position": [
+          -2.25,
+          1.05,
+          2.25
+        ],
+        "target": [
+          0.0,
+          -0.05,
+          0.0
+        ],
+        "fov": 36
+      },
+      "fk_max_vertex_err": {
+        "gt": 0.0,
+        "ours": 1e-06,
+        "part": 1e-06
+      },
+      "modes": {
+        "ours": {
+          "label": "Pantin",
+          "num_parts": 5,
+          "joints": [
+            {
+              "id": 0,
+              "name": "body",
+              "node": "patch_0",
+              "nodes": [
+                "patch_0",
+                "patch_1",
+                "patch_12",
+                "patch_16",
+                "patch_17",
+                "patch_18"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "fixed",
+              "axis": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.0
+              ],
+              "color": "#D9A520"
+            },
+            {
+              "id": 1,
+              "name": "part_1",
+              "node": "patch_2",
+              "nodes": [
+                "patch_2",
+                "patch_3",
+                "patch_5",
+                "patch_6",
+                "patch_7"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "prismatic",
+              "axis": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.001936,
+                0.928278
+              ],
+              "color": "#0072B2"
+            },
+            {
+              "id": 2,
+              "name": "part_2",
+              "node": "patch_4",
+              "nodes": [
+                "patch_4",
+                "patch_19",
+                "patch_20"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "prismatic",
+              "axis": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.00594,
+                1.012192
+              ],
+              "color": "#D55E00"
+            },
+            {
+              "id": 3,
+              "name": "part_3",
+              "node": "patch_13",
+              "nodes": [
+                "patch_13",
+                "patch_14",
+                "patch_15"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "prismatic",
+              "axis": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                -0.001135,
+                1.034561
+              ],
+              "color": "#009E73"
+            },
+            {
+              "id": 4,
+              "name": "part_4",
+              "node": "patch_8",
+              "nodes": [
+                "patch_8",
+                "patch_9",
+                "patch_10",
+                "patch_11"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "prismatic",
+              "axis": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                -0.00545,
+                1.032118
+              ],
+              "color": "#7A3E9D"
+            }
+          ]
+        },
+        "particulate": {
+          "label": "Particulate",
+          "num_parts": 5,
+          "joints": [
+            {
+              "id": 0,
+              "name": "part_0",
+              "node": "patch_0",
+              "nodes": [
+                "patch_0",
+                "patch_2",
+                "patch_5",
+                "patch_8"
+              ],
+              "parent": 4,
+              "depth": 1,
+              "type": "prismatic",
+              "axis": [
+                -1.0,
+                0.000806,
+                -0.000413
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.000922,
+                1.040398
+              ],
+              "color": "#0072B2"
+            },
+            {
+              "id": 1,
+              "name": "part_1",
+              "node": "patch_6",
+              "nodes": [
+                "patch_6",
+                "patch_9"
+              ],
+              "parent": 4,
+              "depth": 1,
+              "type": "prismatic",
+              "axis": [
+                -1.0,
+                0.00028,
+                -0.000701
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.002257,
+                1.034027
+              ],
+              "color": "#7A3E9D"
+            },
+            {
+              "id": 2,
+              "name": "part_2",
+              "node": "patch_10",
+              "nodes": [
+                "patch_10",
+                "patch_12",
+                "patch_13",
+                "patch_16"
+              ],
+              "parent": 4,
+              "depth": 1,
+              "type": "prismatic",
+              "axis": [
+                -1.0,
+                0.000815,
+                -0.000313
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.002369,
+                1.049224
+              ],
+              "color": "#009E73"
+            },
+            {
+              "id": 3,
+              "name": "part_3",
+              "node": "patch_14",
+              "nodes": [
+                "patch_14",
+                "patch_17",
+                "patch_19"
+              ],
+              "parent": 4,
+              "depth": 1,
+              "type": "prismatic",
+              "axis": [
+                -1.0,
+                0.000324,
+                -1.1e-05
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.001813,
+                1.041712
+              ],
+              "color": "#D55E00"
+            },
+            {
+              "id": 4,
+              "name": "body",
+              "node": "patch_1",
+              "nodes": [
+                "patch_1",
+                "patch_3",
+                "patch_4",
+                "patch_7",
+                "patch_11",
+                "patch_15",
+                "patch_18",
+                "patch_20"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "fixed",
+              "axis": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.0
+              ],
+              "color": "#D9A520"
+            }
+          ]
+        },
+        "gt": {
+          "label": "Ground Truth",
+          "num_parts": 5,
+          "joints": [
+            {
+              "id": 0,
+              "name": "body",
+              "node": "patch_0",
+              "nodes": [
+                "patch_0",
+                "patch_1",
+                "patch_2",
+                "patch_3",
+                "patch_4"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "fixed",
+              "axis": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.0
+              ],
+              "color": "#D9A520"
+            },
+            {
+              "id": 1,
+              "name": "part_1",
+              "node": "patch_5",
+              "nodes": [
+                "patch_5",
+                "patch_6",
+                "patch_7"
+              ],
+              "parent": 0,
+              "depth": 1,
+              "type": "prismatic",
+              "axis": [
+                -1.0,
+                -0.0,
+                -0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                1.045153
+              ],
+              "color": "#0072B2"
+            },
+            {
+              "id": 2,
+              "name": "part_2",
+              "node": "patch_8",
+              "nodes": [
+                "patch_8",
+                "patch_9",
+                "patch_10",
+                "patch_11"
+              ],
+              "parent": 0,
+              "depth": 1,
+              "type": "prismatic",
+              "axis": [
+                -1.0,
+                -0.0,
+                -0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                1.045153
+              ],
+              "color": "#7A3E9D"
+            },
+            {
+              "id": 3,
+              "name": "part_3",
+              "node": "patch_12",
+              "nodes": [
+                "patch_12",
+                "patch_13",
+                "patch_14",
+                "patch_15"
+              ],
+              "parent": 0,
+              "depth": 1,
+              "type": "prismatic",
+              "axis": [
+                -1.0,
+                -0.0,
+                -0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                1.045153
+              ],
+              "color": "#009E73"
+            },
+            {
+              "id": 4,
+              "name": "part_4",
+              "node": "patch_16",
+              "nodes": [
+                "patch_16",
+                "patch_17",
+                "patch_18",
+                "patch_19",
+                "patch_20"
+              ],
+              "parent": 0,
+              "depth": 1,
+              "type": "prismatic",
+              "axis": [
+                -1.0,
+                -0.0,
+                -0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                1.045153
+              ],
+              "color": "#D55E00"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "acd_desk",
+      "uid": "B075Z93NKX",
+      "benchmark": "acd_test",
+      "benchmark_label": "ACD",
+      "title": "Writing Desk with Hutch",
+      "subtitle": "5 sliding drawers (Pantin finds all 5 at 0.996 gIoU; Particulate finds only 1)",
+      "giou_ours": 0.996,
+      "glb": "gallery/gallery_acd_desk.glb",
+      "normalization": {
+        "z_to_y": true,
+        "center_yup": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.111111,
+        "bounds_min": [
+          -0.82978,
+          -1.0,
+          -0.47132
+        ],
+        "bounds_max": [
+          0.82978,
+          1.0,
+          0.47132
+        ]
+      },
+      "camera": {
+        "position": [
+          -1.85,
+          1.15,
+          2.55
+        ],
+        "target": [
+          0.0,
+          -0.05,
+          0.0
+        ],
+        "fov": 36
+      },
+      "fk_max_vertex_err": {
+        "gt": 0.0,
+        "ours": 0.0,
+        "part": 0.0
+      },
+      "modes": {
+        "ours": {
+          "label": "Pantin",
+          "num_parts": 6,
+          "joints": [
+            {
+              "id": 0,
+              "name": "part_0",
+              "node": "patch_6",
+              "nodes": [
+                "patch_6"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "prismatic",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                -0.002674,
+                0.792758
+              ],
+              "color": "#0072B2"
+            },
+            {
+              "id": 1,
+              "name": "body",
+              "node": "patch_0",
+              "nodes": [
+                "patch_0"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "fixed",
+              "axis": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.0
+              ],
+              "color": "#D9A520"
+            },
+            {
+              "id": 2,
+              "name": "part_2",
+              "node": "patch_5",
+              "nodes": [
+                "patch_5"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "prismatic",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                -0.001342,
+                0.360569
+              ],
+              "color": "#D55E00"
+            },
+            {
+              "id": 3,
+              "name": "part_3",
+              "node": "patch_1",
+              "nodes": [
+                "patch_1"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "prismatic",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                7.9e-05,
+                0.363166
+              ],
+              "color": "#56B4E9"
+            },
+            {
+              "id": 4,
+              "name": "part_4",
+              "node": "patch_2",
+              "nodes": [
+                "patch_2"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "prismatic",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                -0.004293,
+                0.358655
+              ],
+              "color": "#7A3E9D"
+            },
+            {
+              "id": 5,
+              "name": "part_5",
+              "node": "patch_3",
+              "nodes": [
+                "patch_3",
+                "patch_4"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "prismatic",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                -0.001936,
+                0.359998
+              ],
+              "color": "#009E73"
+            }
+          ]
+        },
+        "particulate": {
+          "label": "Particulate",
+          "num_parts": 2,
+          "joints": [
+            {
+              "id": 0,
+              "name": "part_0",
+              "node": "patch_3",
+              "nodes": [
+                "patch_3",
+                "patch_5"
+              ],
+              "parent": 1,
+              "depth": 1,
+              "type": "prismatic",
+              "axis": [
+                -0.001432,
+                0.001075,
+                0.999998
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                -0.002217,
+                0.679627
+              ],
+              "color": "#D55E00"
+            },
+            {
+              "id": 1,
+              "name": "body",
+              "node": "patch_0",
+              "nodes": [
+                "patch_0",
+                "patch_1",
+                "patch_2",
+                "patch_4",
+                "patch_6"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "fixed",
+              "axis": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.0
+              ],
+              "color": "#D9A520"
+            }
+          ]
+        },
+        "gt": {
+          "label": "Ground Truth",
+          "num_parts": 6,
+          "joints": [
+            {
+              "id": 0,
+              "name": "body",
+              "node": "patch_0",
+              "nodes": [
+                "patch_0"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "fixed",
+              "axis": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.0
+              ],
+              "color": "#D9A520"
+            },
+            {
+              "id": 1,
+              "name": "part_1",
+              "node": "patch_1",
+              "nodes": [
+                "patch_1"
+              ],
+              "parent": 0,
+              "depth": 1,
+              "type": "prismatic",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                -0.000808,
+                0.300988
+              ],
+              "color": "#56B4E9"
+            },
+            {
+              "id": 2,
+              "name": "part_2",
+              "node": "patch_2",
+              "nodes": [
+                "patch_2"
+              ],
+              "parent": 0,
+              "depth": 1,
+              "type": "prismatic",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                -0.000808,
+                0.311184
+              ],
+              "color": "#7A3E9D"
+            },
+            {
+              "id": 3,
+              "name": "part_3",
+              "node": "patch_3",
+              "nodes": [
+                "patch_3",
+                "patch_4"
+              ],
+              "parent": 0,
+              "depth": 1,
+              "type": "prismatic",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                -0.000808,
+                0.311184
+              ],
+              "color": "#009E73"
+            },
+            {
+              "id": 4,
+              "name": "part_4",
+              "node": "patch_5",
+              "nodes": [
+                "patch_5"
+              ],
+              "parent": 0,
+              "depth": 1,
+              "type": "prismatic",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                -0.000808,
+                0.311184
+              ],
+              "color": "#D55E00"
+            },
+            {
+              "id": 5,
+              "name": "part_5",
+              "node": "patch_6",
+              "nodes": [
+                "patch_6"
+              ],
+              "parent": 0,
+              "depth": 1,
+              "type": "prismatic",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                -0.000808,
+                0.668037
+              ],
+              "color": "#0072B2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "acd_armoire",
+      "uid": "a194a188dfcd8e3796529c0263448ba047ce632f",
+      "benchmark": "acd_test",
+      "benchmark_label": "ACD",
+      "title": "4-Door Wardrobe",
+      "subtitle": "4 hinged cabinet doors (Pantin recovers all 4 at 0.989 gIoU; Particulate finds only 2)",
+      "giou_ours": 0.989,
+      "glb": "gallery/gallery_acd_armoire.glb",
+      "normalization": {
+        "z_to_y": true,
+        "center_yup": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.111111,
+        "bounds_min": [
+          -0.5,
+          -1.0,
+          -0.215
+        ],
+        "bounds_max": [
+          0.5,
+          1.0,
+          0.215
+        ]
+      },
+      "camera": {
+        "position": [
+          -1.75,
+          0.95,
+          2.65
+        ],
+        "target": [
+          0.0,
+          -0.02,
+          0.0
+        ],
+        "fov": 36
+      },
+      "fk_max_vertex_err": {
+        "gt": 1e-06,
+        "ours": 1e-06,
+        "part": 1e-06
+      },
+      "modes": {
+        "ours": {
+          "label": "Pantin",
+          "num_parts": 5,
+          "joints": [
+            {
+              "id": 0,
+              "name": "body",
+              "node": "patch_1",
+              "nodes": [
+                "patch_1",
+                "patch_8",
+                "patch_10"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "fixed",
+              "axis": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.0
+              ],
+              "color": "#D9A520"
+            },
+            {
+              "id": 1,
+              "name": "part_1",
+              "node": "patch_2",
+              "nodes": [
+                "patch_2",
+                "patch_3"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "revolute",
+              "axis": [
+                0.0,
+                -1.0,
+                0.0
+              ],
+              "pivot": [
+                -0.424936,
+                0.336386,
+                0.044597
+              ],
+              "range": [
+                -0.008736,
+                1.608853
+              ],
+              "color": "#0072B2"
+            },
+            {
+              "id": 2,
+              "name": "part_2",
+              "node": "patch_0",
+              "nodes": [
+                "patch_0",
+                "patch_4"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "revolute",
+              "axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "pivot": [
+                0.426403,
+                0.351485,
+                0.230495
+              ],
+              "range": [
+                0.042311,
+                1.672165
+              ],
+              "color": "#D55E00"
+            },
+            {
+              "id": 3,
+              "name": "part_3",
+              "node": "patch_5",
+              "nodes": [
+                "patch_5",
+                "patch_6",
+                "patch_7"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "revolute",
+              "axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "pivot": [
+                0.318344,
+                -0.562944,
+                0.179909
+              ],
+              "range": [
+                0.010036,
+                1.632331
+              ],
+              "color": "#7A3E9D"
+            },
+            {
+              "id": 4,
+              "name": "part_4",
+              "node": "patch_9",
+              "nodes": [
+                "patch_9"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "revolute",
+              "axis": [
+                0.0,
+                -1.0,
+                0.0
+              ],
+              "pivot": [
+                -0.354261,
+                -0.567587,
+                0.099825
+              ],
+              "range": [
+                0.012548,
+                1.669027
+              ],
+              "color": "#009E73"
+            }
+          ]
+        },
+        "particulate": {
+          "label": "Particulate",
+          "num_parts": 3,
+          "joints": [
+            {
+              "id": 0,
+              "name": "part_0",
+              "node": "patch_2",
+              "nodes": [
+                "patch_2",
+                "patch_5",
+                "patch_8",
+                "patch_9"
+              ],
+              "parent": 2,
+              "depth": 1,
+              "type": "revolute",
+              "axis": [
+                -0.04042,
+                -0.999116,
+                0.01158
+              ],
+              "pivot": [
+                -0.218658,
+                0.010935,
+                0.180268
+              ],
+              "range": [
+                -0.00978,
+                1.711388
+              ],
+              "color": "#009E73"
+            },
+            {
+              "id": 1,
+              "name": "part_1",
+              "node": "patch_0",
+              "nodes": [
+                "patch_0",
+                "patch_1",
+                "patch_3",
+                "patch_4",
+                "patch_6"
+              ],
+              "parent": 2,
+              "depth": 1,
+              "type": "revolute",
+              "axis": [
+                -0.000725,
+                1.0,
+                0.000409
+              ],
+              "pivot": [
+                0.403328,
+                0.000216,
+                0.185593
+              ],
+              "range": [
+                0.004532,
+                2.420034
+              ],
+              "color": "#0072B2"
+            },
+            {
+              "id": 2,
+              "name": "body",
+              "node": "patch_7",
+              "nodes": [
+                "patch_7",
+                "patch_10"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "fixed",
+              "axis": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.0
+              ],
+              "color": "#D9A520"
+            }
+          ]
+        },
+        "gt": {
+          "label": "Ground Truth",
+          "num_parts": 5,
+          "joints": [
+            {
+              "id": 0,
+              "name": "part_0",
+              "node": "patch_0",
+              "nodes": [
+                "patch_0"
+              ],
+              "parent": 4,
+              "depth": 1,
+              "type": "revolute",
+              "axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "pivot": [
+                0.404561,
+                0.0,
+                0.15824
+              ],
+              "range": [
+                0.0,
+                1.553343
+              ],
+              "color": "#D55E00"
+            },
+            {
+              "id": 1,
+              "name": "part_1",
+              "node": "patch_1",
+              "nodes": [
+                "patch_1",
+                "patch_2",
+                "patch_3",
+                "patch_4"
+              ],
+              "parent": 4,
+              "depth": 1,
+              "type": "revolute",
+              "axis": [
+                0.0,
+                -1.0,
+                0.0
+              ],
+              "pivot": [
+                -0.404271,
+                0.0,
+                0.156946
+              ],
+              "range": [
+                0.0,
+                1.570796
+              ],
+              "color": "#0072B2"
+            },
+            {
+              "id": 2,
+              "name": "part_2",
+              "node": "patch_5",
+              "nodes": [
+                "patch_5",
+                "patch_6",
+                "patch_7"
+              ],
+              "parent": 4,
+              "depth": 1,
+              "type": "revolute",
+              "axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "pivot": [
+                0.404466,
+                0.0,
+                0.158173
+              ],
+              "range": [
+                0.0,
+                1.570796
+              ],
+              "color": "#7A3E9D"
+            },
+            {
+              "id": 3,
+              "name": "part_3",
+              "node": "patch_8",
+              "nodes": [
+                "patch_8",
+                "patch_9"
+              ],
+              "parent": 4,
+              "depth": 1,
+              "type": "revolute",
+              "axis": [
+                0.0,
+                -1.0,
+                0.0
+              ],
+              "pivot": [
+                -0.404271,
+                0.0,
+                0.156946
+              ],
+              "range": [
+                0.0,
+                1.58825
+              ],
+              "color": "#009E73"
+            },
+            {
+              "id": 4,
+              "name": "body",
+              "node": "patch_10",
+              "nodes": [
+                "patch_10"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "fixed",
+              "axis": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.0
+              ],
+              "color": "#D9A520"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "id": "teaser_scissors",
+  "uid": "objaverse_xl-513d9d2c547557b44d760b40aee54e7d9a30d7737bf644771e2c015f5d80ae73",
+  "title": "Scissors",
+  "subtitle": "Unseen Artiverse object (1.000 gIoU, 0.9 deg AE)",
+  "glb": "gallery/teaser_scissors.glb",
+  "clay_color": "#D9D4CC",
+  "normalization": {
+    "z_to_y": true,
+    "center_yup": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": 1.111111,
+    "bounds_min": [
+      -0.48406,
+      -0.03245,
+      -1.0
+    ],
+    "bounds_max": [
+      0.48406,
+      0.03245,
+      1.0
+    ]
+  },
+  "camera": {
+    "position": [
+      1.55,
+      1.85,
+      1.55
+    ],
+    "target": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fov": 36
+  },
+  "default_t": 0.72,
+  "modes": {
+    "ours": {
+      "label": "Pantin",
+      "joints": [
+        {
+          "id": 0,
+          "name": "blade_moving",
+          "node": "part_0",
+          "nodes": [
+            "part_0"
+          ],
+          "parent": 1,
+          "depth": 1,
+          "type": "revolute",
+          "axis": [
+            -0.014635,
+            0.999886,
+            -0.003627
+          ],
+          "pivot": [
+            0.217596,
+            0.011568,
+            0.097915
+          ],
+          "range": [
+            0.026514,
+            0.460727
+          ],
+          "color": "#D55E00",
+          "observed_q": 0.0
+        },
+        {
+          "id": 1,
+          "name": "blade_fixed",
+          "node": "part_1",
+          "nodes": [
+            "part_1"
+          ],
+          "parent": -1,
+          "depth": 0,
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ],
+          "color": "#0072B2",
+          "observed_q": 0.0
+        }
+      ]
+    }
+  }
+}

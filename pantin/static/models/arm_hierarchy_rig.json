@@ -1,0 +1,708 @@
+{
+  "model": "arm_hierarchy.glb",
+  "uid": "rec_lever_chain_234aca9b085341ff9c07795f02f496b1",
+  "coordinate_frame": "threejs_yup",
+  "default_mode": "k4",
+  "default_t": 0.55,
+  "normalization": {
+    "z_to_y": true,
+    "center_yup": [
+      -0.519228,
+      -0.34213,
+      0.0
+    ],
+    "scale": 2.08586,
+    "bounds_min": [
+      -0.794237,
+      -1.0,
+      -0.343637
+    ],
+    "bounds_max": [
+      0.794237,
+      1.0,
+      0.343637
+    ]
+  },
+  "swept_bounds": {
+    "min": [
+      -1.8572,
+      -1.4453,
+      -0.351
+    ],
+    "max": [
+      2.7367,
+      3.7485,
+      0.3502
+    ]
+  },
+  "camera": {
+    "position": [
+      1.5982,
+      1.8756,
+      7.2398
+    ],
+    "target": [
+      0.4397,
+      1.1516,
+      -0.0004
+    ],
+    "fov": 38.0
+  },
+  "nodes": [
+    "link_0_plate",
+    "link_0_mount",
+    "link_1_bar",
+    "link_1_elbow",
+    "link_2",
+    "link_3",
+    "link_tip"
+  ],
+  "node_stats": {
+    "link_0_plate": {
+      "vertices": 100,
+      "faces": 68
+    },
+    "link_0_mount": {
+      "vertices": 3894,
+      "faces": 4000
+    },
+    "link_1_bar": {
+      "vertices": 1504,
+      "faces": 1472
+    },
+    "link_1_elbow": {
+      "vertices": 2646,
+      "faces": 2768
+    },
+    "link_2": {
+      "vertices": 4150,
+      "faces": 4240
+    },
+    "link_3": {
+      "vertices": 1342,
+      "faces": 1312
+    },
+    "link_tip": {
+      "vertices": 30,
+      "faces": 20
+    }
+  },
+  "modes": {
+    "k2": {
+      "label": "Ours (K = 2)",
+      "badge": "2 parts \u00b7 1 hinge",
+      "description": "Coarsest cut splits the arm at the elbow: base and upper arm stay fused while the distal forearm swings cleanly.",
+      "active_joints": [
+        "link_2"
+      ],
+      "colors": {
+        "link_0_plate": "#9AA5B1",
+        "link_0_mount": "#9AA5B1",
+        "link_1_bar": "#9AA5B1",
+        "link_1_elbow": "#9AA5B1",
+        "link_2": "#D55E00",
+        "link_3": "#D55E00",
+        "link_tip": "#D55E00"
+      },
+      "joints": [
+        {
+          "node": "link_0_plate",
+          "parent": null,
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "node": "link_0_mount",
+          "parent": "link_0_plate",
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "node": "link_1_bar",
+          "parent": "link_0_mount",
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "node": "link_1_elbow",
+          "parent": "link_1_bar",
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "node": "link_2",
+          "parent": "link_1_elbow",
+          "type": "revolute",
+          "axis": [
+            0.007738,
+            -0.001819,
+            0.999968
+          ],
+          "pivot": [
+            0.756937,
+            0.294882,
+            0.001762
+          ],
+          "range": [
+            -0.8423,
+            2.2969
+          ]
+        },
+        {
+          "node": "link_3",
+          "parent": "link_2",
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "node": "link_tip",
+          "parent": "link_3",
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "fk_max_err_zup": 6.9e-06
+    },
+    "k3": {
+      "label": "Ours (K = 3)",
+      "badge": "3 parts \u00b7 2 nested hinges",
+      "description": "Re-clustering the same continuous field unlocks the shoulder hinge while carrying the elbow inside a depth-2 chain.",
+      "active_joints": [
+        "link_1_bar",
+        "link_2"
+      ],
+      "colors": {
+        "link_0_plate": "#9AA5B1",
+        "link_0_mount": "#9AA5B1",
+        "link_1_bar": "#009E73",
+        "link_1_elbow": "#009E73",
+        "link_2": "#D55E00",
+        "link_3": "#D55E00",
+        "link_tip": "#D55E00"
+      },
+      "joints": [
+        {
+          "node": "link_0_plate",
+          "parent": null,
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "node": "link_0_mount",
+          "parent": "link_0_plate",
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "node": "link_1_bar",
+          "parent": "link_0_mount",
+          "type": "revolute",
+          "axis": [
+            -0.001493,
+            -0.000646,
+            0.999999
+          ],
+          "pivot": [
+            -0.302221,
+            0.762562,
+            -0.002036
+          ],
+          "range": [
+            -0.0332,
+            1.5668
+          ]
+        },
+        {
+          "node": "link_1_elbow",
+          "parent": "link_1_bar",
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "node": "link_2",
+          "parent": "link_1_elbow",
+          "type": "revolute",
+          "axis": [
+            0.007509,
+            -0.001833,
+            0.99997
+          ],
+          "pivot": [
+            0.760017,
+            0.289727,
+            0.001602
+          ],
+          "range": [
+            -0.8493,
+            2.3016
+          ]
+        },
+        {
+          "node": "link_3",
+          "parent": "link_2",
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "node": "link_tip",
+          "parent": "link_3",
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "fk_max_err_zup": 0.0001007
+    },
+    "k4": {
+      "label": "Ours (K = 4)",
+      "badge": "4 parts \u00b7 3 nested hinges",
+      "description": "At K = 4 all four links and all three nested revolute joints unfold cleanly from a single static point cloud.",
+      "active_joints": [
+        "link_1_bar",
+        "link_2",
+        "link_3"
+      ],
+      "colors": {
+        "link_0_plate": "#9AA5B1",
+        "link_0_mount": "#9AA5B1",
+        "link_1_bar": "#009E73",
+        "link_1_elbow": "#009E73",
+        "link_2": "#D55E00",
+        "link_3": "#0072B2",
+        "link_tip": "#0072B2"
+      },
+      "joints": [
+        {
+          "node": "link_0_plate",
+          "parent": null,
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "node": "link_0_mount",
+          "parent": "link_0_plate",
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "node": "link_1_bar",
+          "parent": "link_0_mount",
+          "type": "revolute",
+          "axis": [
+            -0.001694,
+            -0.000583,
+            0.999998
+          ],
+          "pivot": [
+            -0.302482,
+            0.762958,
+            -0.002318
+          ],
+          "range": [
+            -0.0325,
+            1.5654
+          ]
+        },
+        {
+          "node": "link_1_elbow",
+          "parent": "link_1_bar",
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "node": "link_2",
+          "parent": "link_1_elbow",
+          "type": "revolute",
+          "axis": [
+            0.003846,
+            -0.000717,
+            0.999992
+          ],
+          "pivot": [
+            0.827274,
+            0.341528,
+            0.000716
+          ],
+          "range": [
+            -0.5323,
+            2.6172
+          ]
+        },
+        {
+          "node": "link_3",
+          "parent": "link_2",
+          "type": "revolute",
+          "axis": [
+            0.009371,
+            9.3e-05,
+            0.999956
+          ],
+          "pivot": [
+            0.665221,
+            -0.773018,
+            0.002786
+          ],
+          "range": [
+            -1.1804,
+            1.9571
+          ]
+        },
+        {
+          "node": "link_tip",
+          "parent": "link_3",
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "fk_max_err_zup": 6.11e-05
+    },
+    "particulate": {
+      "label": "Particulate",
+      "badge": "Fixed K \u00b7 wrong parts & tree",
+      "description": "Particulate fuses the elbow, forearm, and distal bar to the wall plate, and hangs the shoulder clevis + upper arm off a tiny tip cluster.",
+      "active_joints": [
+        "link_tip",
+        "link_1_bar"
+      ],
+      "colors": {
+        "link_0_plate": "#9AA5B1",
+        "link_0_mount": "#0072B2",
+        "link_1_bar": "#0072B2",
+        "link_1_elbow": "#9AA5B1",
+        "link_2": "#9AA5B1",
+        "link_3": "#9AA5B1",
+        "link_tip": "#009E73"
+      },
+      "joints": [
+        {
+          "node": "link_0_plate",
+          "parent": null,
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "node": "link_1_elbow",
+          "parent": "link_0_plate",
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "node": "link_2",
+          "parent": "link_1_elbow",
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "node": "link_3",
+          "parent": "link_2",
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "node": "link_tip",
+          "parent": "link_3",
+          "type": "revolute",
+          "axis": [
+            0.004136,
+            0.001426,
+            0.99999
+          ],
+          "pivot": [
+            0.609119,
+            -0.184042,
+            0.00324
+          ],
+          "range": [
+            -0.8738,
+            0.1889
+          ]
+        },
+        {
+          "node": "link_1_bar",
+          "parent": "link_tip",
+          "type": "revolute",
+          "axis": [
+            -0.008387,
+            0.000922,
+            0.999964
+          ],
+          "pivot": [
+            -0.142285,
+            0.572901,
+            0.000576
+          ],
+          "range": [
+            -2.0323,
+            -0.0896
+          ]
+        },
+        {
+          "node": "link_0_mount",
+          "parent": "link_1_bar",
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "fk_max_err_zup": 6.06e-05
+    }
+  }
+}

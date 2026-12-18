@@ -1,0 +1,335 @@
+{
+  "id": "lw_toaster_oven",
+  "benchmark": "lightwheel",
+  "benchmark_label": "Lightwheel",
+  "uid": "ToasterOven005",
+  "title": "Toaster Oven",
+  "subtitle": "Door + 2 sliding wire racks + front knobs (Particulate rips the knob panel down with the door)",
+  "ours_tag": "Pantin \u00b7 door + 2 racks + knobs",
+  "part_tag": "Particulate \u00b7 rips knob panel with door",
+  "glb": "gallery/cmp_toaster_oven.glb",
+  "normalization": {
+    "z_to_y": true,
+    "center_yup": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": 1.111111,
+    "bounds_min": [
+      -1.0,
+      -0.96966,
+      -0.76999
+    ],
+    "bounds_max": [
+      1.0,
+      0.96966,
+      0.76999
+    ]
+  },
+  "camera": {
+    "position": [
+      2.15,
+      1.25,
+      2.45
+    ],
+    "target": [
+      0.0,
+      -0.06,
+      0.12
+    ],
+    "fov": 36
+  },
+  "modes": {
+    "ours": {
+      "label": "Pantin",
+      "joints": [
+        {
+          "id": 0,
+          "name": "part_0",
+          "node": "patch_0",
+          "nodes": [
+            "patch_0",
+            "patch_1",
+            "patch_2"
+          ],
+          "parent": -1,
+          "depth": 0,
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ],
+          "color": "#D9A520",
+          "observed_q": 0.0
+        },
+        {
+          "id": 1,
+          "name": "part_1",
+          "node": "patch_3",
+          "nodes": [
+            "patch_3"
+          ],
+          "parent": 0,
+          "depth": 1,
+          "type": "revolute",
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "pivot": [
+            0.004139,
+            -0.943218,
+            0.600964
+          ],
+          "range": [
+            -0.002185,
+            1.583973
+          ],
+          "color": "#0072B2",
+          "observed_q": 0.0
+        },
+        {
+          "id": 2,
+          "name": "part_2",
+          "node": "patch_4",
+          "nodes": [
+            "patch_4",
+            "patch_5"
+          ],
+          "parent": 0,
+          "depth": 1,
+          "type": "prismatic",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.077989,
+            1.197957
+          ],
+          "color": "#D55E00",
+          "observed_q": 0.0
+        },
+        {
+          "id": 3,
+          "name": "part_3",
+          "node": "patch_6",
+          "nodes": [
+            "patch_6"
+          ],
+          "parent": 0,
+          "depth": 1,
+          "type": "prismatic",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.076292,
+            1.089241
+          ],
+          "color": "#009E73",
+          "observed_q": 0.0
+        },
+        {
+          "id": 4,
+          "name": "part_4",
+          "node": "patch_7",
+          "nodes": [
+            "patch_7"
+          ],
+          "parent": 0,
+          "depth": 1,
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ],
+          "color": "#CC79A7",
+          "observed_q": 0.0
+        },
+        {
+          "id": 5,
+          "name": "part_5",
+          "node": "patch_8",
+          "nodes": [
+            "patch_8"
+          ],
+          "parent": 0,
+          "depth": 1,
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ],
+          "color": "#7A3E9D",
+          "observed_q": 0.0
+        },
+        {
+          "id": 6,
+          "name": "part_6",
+          "node": "patch_9",
+          "nodes": [
+            "patch_9"
+          ],
+          "parent": 0,
+          "depth": 1,
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ],
+          "color": "#E69F00",
+          "observed_q": 0.0
+        }
+      ]
+    },
+    "particulate": {
+      "label": "Particulate",
+      "joints": [
+        {
+          "id": 0,
+          "name": "part_0",
+          "node": "patch_0",
+          "nodes": [
+            "patch_0",
+            "patch_4",
+            "patch_6"
+          ],
+          "parent": 2,
+          "depth": 1,
+          "type": "prismatic",
+          "axis": [
+            0.001277,
+            5.7e-05,
+            0.999999
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.002498,
+            1.2485
+          ],
+          "color": "#009E73",
+          "observed_q": 0.0
+        },
+        {
+          "id": 1,
+          "name": "part_1",
+          "node": "patch_1",
+          "nodes": [
+            "patch_1",
+            "patch_3",
+            "patch_7",
+            "patch_8",
+            "patch_9"
+          ],
+          "parent": 2,
+          "depth": 1,
+          "type": "revolute",
+          "axis": [
+            0.999999,
+            0.001123,
+            0.000781
+          ],
+          "pivot": [
+            0.000334,
+            -0.733493,
+            0.626747
+          ],
+          "range": [
+            -0.001816,
+            1.577591
+          ],
+          "color": "#0072B2",
+          "observed_q": 0.0
+        },
+        {
+          "id": 2,
+          "name": "part_2",
+          "node": "patch_2",
+          "nodes": [
+            "patch_2",
+            "patch_5"
+          ],
+          "parent": -1,
+          "depth": 0,
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ],
+          "color": "#D9A520",
+          "observed_q": 0.0
+        }
+      ]
+    }
+  }
+}

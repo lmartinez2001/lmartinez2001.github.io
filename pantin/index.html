@@ -5,195 +5,775 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
+  <!-- Primary Meta Tags -->
   <meta name="title"
     content="PANTIN: Predicting 3D Articulations From Continuous Representations | Louis Martinez, Maks Ovsjanikov">
   <meta name="description"
-    content="Pantin recovers rigid articulated parts, kinematic trees, joint axes, and motion limits from a single static 3D shape using geometry alone.">
+    content="Pantin recovers articulated parts, nested kinematic trees, joint axes, and inspectable motion limits from a single static 3D shape using 3D geometry alone.">
   <meta name="keywords"
-    content="3D Articulated Objects, Kinematic Tree, Representation Learning, Contrastive Learning, 3D Computer Vision">
+    content="3D Articulation, Kinematic Tree, Twist Field, Barrier Function, Neural ODE, 3D Point Clouds, Contrastive Learning, Computer Vision">
   <meta name="author" content="Louis Martinez, Maks Ovsjanikov">
   <meta name="robots" content="index, follow">
   <meta name="language" content="English">
+  <link rel="canonical" href="https://lmartinez2001.github.io/pantin">
 
-  <link rel="canonical" href="https://lmartinez2001.github.io/pantin/">
-  <link rel="icon" type="image/webp" href="../static/me.webp">
-
+  <!-- Open Graph / Facebook -->
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Pantin">
+  <meta property="og:site_name" content="PANTIN Project Page">
   <meta property="og:title" content="PANTIN: Predicting 3D Articulations From Continuous Representations">
   <meta property="og:description"
-    content="Recovering articulated parts, kinematic trees, joint axes, and motion limits from a single static 3D pose using geometry alone.">
-  <meta property="og:url" content="https://lmartinez2001.github.io/pantin/">
+    content="Recovering articulated parts, nested kinematic chains, twist fields, and inspectable barrier motion limits from a single static 3D shape using geometry alone.">
+  <meta property="og:url" content="https://lmartinez2001.github.io/pantin">
+  <meta property="og:image" content="https://lmartinez2001.github.io/pantin/static/images/teaser.webp">
+  <meta property="article:author" content="Louis Martinez">
 
+  <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:creator" content="@louis_m01">
   <meta name="twitter:title" content="PANTIN: Predicting 3D Articulations From Continuous Representations">
   <meta name="twitter:description"
-    content="Recovering articulated parts, kinematic trees, joint axes, and motion limits from a single static 3D pose using geometry alone.">
+    content="Recovering articulated parts, nested kinematic trees, and inspectable motion limits from a single static 3D shape using geometry alone.">
+  <meta name="twitter:image" content="https://lmartinez2001.github.io/pantin/static/images/teaser.webp">
+
+  <!-- Academic / Citation Meta -->
+  <meta name="citation_title" content="PANTIN: Predicting 3D Articulations From Continuous Representations">
+  <meta name="citation_author" content="Martinez, Louis">
+  <meta name="citation_author" content="Ovsjanikov, Maks">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_arxiv_id" content="2612.27679">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.27679">
 
   <meta name="theme-color" content="#0072B2">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
   <title>PANTIN: Predicting 3D Articulations From Continuous Representations</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/css/index.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css?v=20261212j">
+  <link rel="stylesheet" href="static/css/animations.css?v=20261212l">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
 
   <script defer src="static/js/index.js"></script>
+  <script defer src="static/js/widgets.js?v=20261213a"></script>
 
-  <!-- Cloudflare Web Analytics -->
-  <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
-    data-cf-beacon='{"token": "447cda4250384732a7891225ed914cc6"}'></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "PANTIN: Predicting 3D Articulations From Continuous Representations",
+    "description": "Pantin recovers articulated parts, nested kinematic trees, joint axes, and inspectable motion limits from a single static 3D shape using 3D geometry alone.",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Louis Martinez",
+        "url": "https://lmartinez2001.github.io/",
+        "email": "lmartinez@lamarcklabs.com",
+        "affiliation": { "@type": "Organization", "name": "Lamarck Labs" }
+      },
+      {
+        "@type": "Person",
+        "name": "Maks Ovsjanikov",
+        "url": "https://www.lix.polytechnique.fr/~maks/",
+        "affiliation": { "@type": "Organization", "name": "LIX, École Polytechnique, IP Paris" }
+      }
+    ],
+    "datePublished": "2026",
+    "url": "https://lmartinez2001.github.io/pantin",
+    "isAccessibleForFree": true
+  }
+  </script>
 </head>
 
 <body>
 
-  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
-    <i class="fas fa-chevron-up" aria-hidden="true"></i>
+  <button class="scroll-to-top" type="button" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4.5 12.5 L10 7 L15.5 12.5"></path>
+    </svg>
   </button>
 
-  <main id="main-content">
+  <div class="page-layout">
+    <aside class="section-nav">
+      <nav aria-label="On this page">
+        <p class="nav-label">Index</p>
+        <a href="#overview">Overview</a>
+        <a href="#hierarchy">Hierarchy</a>
+        <a href="#correspondence">Correspondence</a>
+        <a href="#motion-limits">Motion limits</a>
+        <a href="#baselines">vs. Particulate</a>
+        <a href="#real-world">Gaussian splats</a>
+        <a href="#numbers">Numbers</a>
+        <a href="#limitations">Failure cases</a>
+        <a href="#BibTeX">Citation</a>
+      </nav>
+    </aside>
 
-    <!-- ============ Hero ============ -->
-    <section class="hero">
-      <div class="hero-body">
-        <div class="container has-text-centered">
-          <h1 class="publication-title"><span class="smallcaps">Pantin</span>: Predicting 3D Articulations From Continuous Representations</h1>
+    <main class="page-frame" id="main-content">
 
-          <div class="publication-authors">
-            <span class="author-block">
-              <a class="author-highlight" href="https://lmartinez2001.github.io/" target="_blank" rel="noopener noreferrer">Louis Martinez</a><sup>1,*</sup>
-            </span>
-            <span class="author-block">
-              <a class="author-highlight" href="https://www.lix.polytechnique.fr/~maks/" target="_blank" rel="noopener noreferrer">Maks Ovsjanikov</a><sup>2</sup>
-            </span>
-          </div>
+      <!-- ============ Hero + 3-Asset Parallel Teaser ============ -->
+      <section class="hero" id="top">
+        <div class="hero-body">
+          <div class="container has-text-centered">
+            <h1 class="publication-title">
+              <span class="brand-name">Pantin</span>: Predicting 3D Articulations From Continuous Representations
+            </h1>
 
-          <div class="author-note"><sup>*</sup>Work done while at LIX.</div>
+            <div class="publication-authors">
+              <span class="author-block">
+                <a class="author-highlight" href="https://lmartinez2001.github.io/" target="_blank" rel="noopener noreferrer">Louis Martinez</a><sup>1,*</sup>,</span>
+              <span class="author-block">
+                <a class="author-highlight" href="https://www.lix.polytechnique.fr/~maks/" target="_blank" rel="noopener noreferrer">Maks Ovsjanikov</a><sup>2</sup></span>
+            </div>
 
-          <div class="publication-affiliation">
-            <span><sup>1</sup>Lamarck Labs</span>
-            <span><sup>2</sup>LIX, &Eacute;cole Polytechnique, IP Paris</span>
-          </div>
+            <div class="publication-note"><sup>*</sup>Work done while at LIX.</div>
 
-          <div class="publication-contact">
-            <a href="mailto:lmartinez@lamarcklabs.com">lmartinez@lamarcklabs.com</a>
-          </div>
+            <div class="publication-affiliation">
+              <span><sup>1</sup>Lamarck Labs</span>
+              <span><sup>2</sup>LIX, École Polytechnique, IP Paris</span>
+            </div>
 
-          <div class="publication-venue">Preprint &middot; Coming Soon</div>
+            <div class="publication-contact">
+              <a href="mailto:lmartinez@lamarcklabs.com">lmartinez@lamarcklabs.com</a>
+            </div>
 
-          <div class="publication-links">
-            <span class="btn-pill is-soon" aria-disabled="true">
-              <i class="ai ai-arxiv" aria-hidden="true"></i>
-              <span>Paper</span>
-              <span class="soon-tag">Soon</span>
-            </span>
-            <span class="btn-pill is-soon" aria-disabled="true">
-              <i class="fab fa-github" aria-hidden="true"></i>
-              <span>Code</span>
-              <span class="soon-tag">Soon</span>
-            </span>
-            <span class="btn-pill is-soon" aria-disabled="true">
-              <img src="../static/hf-logo.svg" alt="" class="hf-logo">
-              <span>Checkpoints</span>
-              <span class="soon-tag">Soon</span>
-            </span>
+            <div class="publication-links">
+              <a href="https://arxiv.org/abs/2612.27679" target="_blank" rel="noopener noreferrer" class="pill-btn">
+                <span class="btn-icon" aria-hidden="true">
+                  <i class="ai ai-arxiv" style="font-size:1.18em; line-height:1;"></i>
+                </span>
+                <span>Paper</span>
+              </a>
+
+              <a href="https://github.com/lmartinez2001/pantin" target="_blank" rel="noopener noreferrer" class="pill-btn">
+                <span class="btn-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.79 1.07.79 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"></path>
+                  </svg>
+                </span>
+                <span>Code</span>
+              </a>
+
+              <a href="https://huggingface.co/LouisM2001/pantin" target="_blank" rel="noopener noreferrer" class="pill-btn">
+                <span class="btn-icon" aria-hidden="true">
+                  <img src="static/images/hf-logo.svg" alt="" style="width:1.25em; height:1.25em; display:block;">
+                </span>
+                <span>Checkpoints</span>
+              </a>
+
+              <a href="https://huggingface.co/spaces/LouisM2001/pantin" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn-primary">
+                <span class="btn-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                  </svg>
+                </span>
+                <span>Demo</span>
+              </a>
+            </div>
+
+            <div class="teaser-wrap">
+              <div id="teaser-3d" data-widget="teaser-3d" data-fallback-src="static/images/teaser.webp">
+                <img src="static/images/teaser.webp"
+                  alt="Pantin predicting articulated parts, joint axes, kinematic hierarchy, and motion ranges from single static 3D objects"
+                  fetchpriority="high" decoding="async">
+              </div>
+            </div>
+
+            <!-- Surflo-style Thesis Manifesto (replaces redundant TL;DR + verbatim Abstract wall) -->
+            <div class="manifesto-block">
+              <p class="manifesto-statement">
+                Recover <span class="sem-blue">rigid parts</span>, <span class="sem-green">kinematic trees</span>, and
+                <span class="sem-amber">inspectable motion limits</span> from a <strong>single static 3D shape</strong>,
+                from geometry alone.
+              </p>
+              <details class="abstract-drawer">
+                <summary>Read paper abstract</summary>
+                <p>
+                  Predicting the kinematics of objects from a single static pose is an ambiguous problem. When it stands
+                  still, a closet door may slide or swing. Recent methods resolve this ambiguity with the semantic knowledge
+                  of Vision-Language Models (VLMs), which look at the objects through rendered views. In this paper, we ask
+                  how much of the articulated structure can be recovered from 3D geometry alone. To address this question, we
+                  present <span class="brand-name">Pantin</span>, an encoder that sees motion only during training, through a
+                  contrastive objective on two poses of the same object. Two points that move together get similar features,
+                  while the features of two parts drift apart with the number of joints between them. At test time,
+                  <span class="brand-name">Pantin</span> derives all the kinematic properties of an object from a single static
+                  shape. Features are clustered to recover the articulated parts, joints are read from a predicted twist field,
+                  and motion limits from a barrier function that can be plotted and inspected. Given the number of parts,
+                  <span class="brand-name">Pantin</span> recovers parts more accurately than geometry-only baselines on three
+                  benchmarks, and competes with VLM-guided models on this task. On nested moving parts, it captures the
+                  kinematic structure more accurately than both. <span class="brand-name">Pantin</span> also generalizes to
+                  real-world data such as back-projected Gaussian splats without retraining, and its features split an object
+                  into finer parts along its kinematic chain.
+                </p>
+              </details>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ============ Placeholder notice ============ -->
-    <section class="section">
-      <div class="container">
-        <div class="notice-card">
-          <span class="notice-eyebrow">Project Page Under Construction</span>
-          <h3>Full interactive demos, paper, code, and checkpoints coming shortly</h3>
-          <p>
-            This page is a placeholder for <strong><span class="smallcaps">Pantin</span></strong>.
-            The arXiv preprint, pretrained checkpoints, open-source codebase, and interactive visualizations
-            will be published here very soon.
+      <!-- ============ 01 Overview ============ -->
+      <section class="section" id="overview">
+        <div class="container">
+          <div class="sec-head">
+            <span class="sec-num">01</span>
+            <h2>Motion during training, one static shape at test time</h2>
+            <span class="sec-rule" aria-hidden="true"></span>
+          </div>
+          <p class="sec-lede">
+            A single static pose is geometrically ambiguous on its own. <span class="brand-name">Pantin</span> resolves this
+            without semantic priors by seeing <strong>pairs of articulated poses during training</strong>—sculpting one
+            continuous 3D feature field from which parts, joint axes, and motion limits can be read from a single static shape.
           </p>
-        </div>
-      </div>
-    </section>
 
-    <!-- ============ TL;DR + Abstract ============ -->
-    <section class="section">
-      <div class="container">
-        <div class="prose">
-          <div class="tldr">
-            <span class="tldr-label">TL;DR</span>
-            <p>
-              <strong><span class="smallcaps">Pantin</span></strong> learns a continuous articulation-aware 3D
-              feature field by seeing pairs of poses only during training, and recovers articulated parts,
-              nested kinematic trees, joint axes, and inspectable motion limits from a single static pose
-              using geometry alone.
+          <!-- Two-Band Living Architecture Diagram (Training pose-pair contrast -> Single-pose readouts) -->
+          <div class="living-diagram" role="img"
+            aria-label="Two-band overview of Pantin: training contrasts two articulated poses to organize a continuous unit-sphere feature space with inter-pose attraction and tree-distance repulsion; inference takes a single static shape to emit parts and tree, joint axes, and barrier motion limits.">
+            <svg class="living-svg" viewBox="0 0 1040 420" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="ld-arr-blue" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto">
+                  <path d="M0,0.6 L6.2,3.5 L0,6.4 Z" fill="#0072B2"></path>
+                </marker>
+                <marker id="ld-arr-green" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto">
+                  <path d="M0,0.6 L6.2,3.5 L0,6.4 Z" fill="#009E73"></path>
+                </marker>
+                <marker id="ld-arr-orange" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto">
+                  <path d="M0,0.6 L6.2,3.5 L0,6.4 Z" fill="#D55E00"></path>
+                </marker>
+                <marker id="ld-arr-orange-rev" markerWidth="7" markerHeight="7" refX="1.2" refY="3.5" orient="auto">
+                  <path d="M6.2,0.6 L0,3.5 L6.2,6.4 Z" fill="#D55E00"></path>
+                </marker>
+                <marker id="ld-arr-amber" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto">
+                  <path d="M0,0.6 L6.2,3.5 L0,6.4 Z" fill="#C48400"></path>
+                </marker>
+              </defs>
+
+              <!-- TOP BAND: TRAINING (SEES MOTION ONCE) -->
+              <text x="8" y="22" class="ld-band-tag" fill="#0072B2">TRAINING</text>
+
+              <!-- Pose A & Pose B icons (identical 148x84 input cards) -->
+              <g transform="translate(8, 32)">
+                <rect x="0" y="0" width="148" height="84" rx="10" fill="#F8FAFC" stroke="#DCE3EC" stroke-width="1.2"></rect>
+                <text x="74" y="20" text-anchor="middle" class="ld-sub">Pose A (chain a—b—c)</text>
+                <!-- Simplified 3-link chain Pose A (closed) -->
+                <rect x="24" y="46" width="34" height="14" rx="4" fill="#6FA8FF" stroke="#1E293B" stroke-width="1.4"></rect>
+                <rect x="58" y="46" width="32" height="14" rx="4" fill="#F0509A" stroke="#1E293B" stroke-width="1.4"></rect>
+                <rect x="90" y="46" width="30" height="14" rx="4" fill="#FFB366" stroke="#1E293B" stroke-width="1.4"></rect>
+                <circle cx="58" cy="53" r="3" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.2"></circle>
+                <circle cx="90" cy="53" r="3" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.2"></circle>
+              </g>
+
+              <g transform="translate(8, 126)">
+                <rect x="0" y="0" width="148" height="84" rx="10" fill="#F8FAFC" stroke="#DCE3EC" stroke-width="1.2"></rect>
+                <text x="74" y="20" text-anchor="middle" class="ld-sub">Pose B (moved)</text>
+                <!-- Simplified 3-link chain Pose B (articulated, clear of title) -->
+                <rect x="24" y="56" width="32" height="12" rx="4" fill="#6FA8FF" stroke="#1E293B" stroke-width="1.4"></rect>
+                <g transform="translate(56, 62) rotate(-20)">
+                  <rect x="0" y="-6" width="28" height="12" rx="4" fill="#F0509A" stroke="#1E293B" stroke-width="1.4"></rect>
+                  <g transform="translate(28, 0) rotate(-22)">
+                    <rect x="0" y="-6" width="26" height="12" rx="4" fill="#FFB366" stroke="#1E293B" stroke-width="1.4"></rect>
+                  </g>
+                  <circle cx="28" cy="0" r="3" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.2"></circle>
+                </g>
+                <circle cx="56" cy="62" r="3" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.2"></circle>
+              </g>
+
+              <!-- Animated flow connectors: Poses -> Shared Encoder -->
+              <path d="M158 74 C184 74 186 106 208 106" fill="none" stroke="#0072B2" stroke-width="2" stroke-dasharray="5 5" class="ld-flow"></path>
+              <path d="M158 168 C184 168 186 126 208 126" fill="none" stroke="#0072B2" stroke-width="2" stroke-dasharray="5 5" class="ld-flow"></path>
+
+              <!-- Shared 3D Encoder Block -->
+              <g transform="translate(212, 62)">
+                <rect x="0" y="0" width="152" height="108" rx="12" fill="#EEF6FB" stroke="#0072B2" stroke-width="1.8"></rect>
+                <text x="76" y="42" text-anchor="middle" class="ld-box-title" fill="#0072B2">Shared 3D</text>
+                <text x="76" y="62" text-anchor="middle" class="ld-box-title" fill="#0072B2">Encoder</text>
+                <text x="76" y="84" text-anchor="middle" class="ld-sub">Continuous triplane</text>
+              </g>
+
+              <!-- Connector: Encoder -> Unit Sphere -->
+              <line x1="366" y1="116" x2="418" y2="116" stroke="#0072B2" stroke-width="2.2" marker-end="url(#ld-arr-blue)"></line>
+
+              <!-- Large Animated Continuous Feature Space (Unit Sphere) -->
+              <g transform="translate(426, 22)">
+                <rect x="0" y="0" width="606" height="186" rx="14" fill="#FAFBFD" stroke="#DCE3EC" stroke-width="1.2"></rect>
+                <text x="18" y="26" class="ld-box-title" fill="#17202A">Continuous Feature Space</text>
+                <text x="588" y="26" text-anchor="end" class="ld-sub">● Pose A &nbsp; <tspan font-size="14" dy="0.8">◆</tspan><tspan dy="-0.8"> Pose B</tspan></text>
+
+                <!-- Guide ellipses -->
+                <ellipse cx="304" cy="108" rx="236" ry="62" fill="none" stroke="#E8EDF4" stroke-width="1.2" stroke-dasharray="5 5"></ellipse>
+
+                <!-- Cluster halos -->
+                <circle cx="122" cy="112" r="34" fill="#6FA8FF" fill-opacity="0.16" stroke="#6FA8FF" stroke-width="1.3" stroke-dasharray="4 3"></circle>
+                <circle cx="304" cy="76" r="32" fill="#F0509A" fill-opacity="0.14" stroke="#F0509A" stroke-width="1.3" stroke-dasharray="4 3"></circle>
+                <circle cx="484" cy="116" r="34" fill="#FFB366" fill-opacity="0.18" stroke="#D57618" stroke-width="1.3" stroke-dasharray="4 3"></circle>
+
+                <!-- Inter-pose attraction arcs (green) -->
+                <path d="M148 122 Q136 106 122 108" fill="none" stroke="#009E73" stroke-width="2" marker-end="url(#ld-arr-green)"></path>
+                <path d="M280 88 Q290 74 304 74" fill="none" stroke="#009E73" stroke-width="2" marker-end="url(#ld-arr-green)"></path>
+                <path d="M458 104 Q470 118 484 116" fill="none" stroke="#009E73" stroke-width="2" marker-end="url(#ld-arr-green)"></path>
+
+                <!-- Tree-margin separation arrows -->
+                <line x1="158" y1="100" x2="270" y2="82" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3"></line>
+                <text x="214" y="84" text-anchor="middle" class="ld-micro" fill="#64748B">1 hop (a—b)</text>
+
+                <line x1="162" y1="124" x2="444" y2="126" stroke="#D55E00" stroke-width="2" marker-start="url(#ld-arr-orange-rev)" marker-end="url(#ld-arr-orange)"></line>
+                <rect x="230" y="131" width="148" height="20" rx="5" fill="#FDF2EC"></rect>
+                <text x="304" y="145" text-anchor="middle" class="ld-micro" fill="#B44E00" font-weight="700">2 hops (a—b—c), pushed farther</text>
+
+                <!-- Animated Pose A + Pose B feature points -->
+                <g class="ld-dot-a">
+                  <circle cx="114" cy="108" r="11" fill="#6FA8FF" stroke="#1E293B" stroke-width="1.6"></circle>
+                  <text x="114" y="112" text-anchor="middle" class="ld-dot-txt">a</text>
+                </g>
+                <g class="ld-dot-ap">
+                  <polygon points="146,110 160,124 146,138 132,124" fill="#6FA8FF" stroke="#1E293B" stroke-width="1.6"></polygon>
+                  <text x="146" y="128" text-anchor="middle" class="ld-dot-txt">a</text>
+                </g>
+
+                <g class="ld-dot-b">
+                  <circle cx="308" cy="72" r="11" fill="#F0509A" stroke="#1E293B" stroke-width="1.6"></circle>
+                  <text x="308" y="76" text-anchor="middle" class="ld-dot-txt" fill="#FFFFFF">b</text>
+                </g>
+                <g class="ld-dot-bp">
+                  <polygon points="278,76 292,90 278,104 264,90" fill="#F0509A" stroke="#1E293B" stroke-width="1.6"></polygon>
+                  <text x="278" y="94" text-anchor="middle" class="ld-dot-txt" fill="#FFFFFF">b</text>
+                </g>
+
+                <g class="ld-dot-c">
+                  <circle cx="492" cy="116" r="11" fill="#FFB366" stroke="#1E293B" stroke-width="1.6"></circle>
+                  <text x="492" y="120" text-anchor="middle" class="ld-dot-txt">c</text>
+                </g>
+                <g class="ld-dot-cp">
+                  <polygon points="458,90 472,104 458,118 444,104" fill="#FFB366" stroke="#1E293B" stroke-width="1.6"></polygon>
+                  <text x="458" y="108" text-anchor="middle" class="ld-dot-txt">c</text>
+                </g>
+
+                <!-- Bottom micro legend -->
+                <text x="18" y="172" class="ld-micro" fill="#007A59" font-weight="700">Inter-pose pull: same part aligns across motion</text>
+                <text x="588" y="172" text-anchor="end" class="ld-micro" fill="#B44E00" font-weight="700">Tree-margin push: distant links separate</text>
+              </g>
+
+              <!-- Hairline divider between Training and Inference -->
+              <line x1="8" y1="234" x2="1032" y2="234" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4"></line>
+
+              <!-- BOTTOM BAND: INFERENCE (SINGLE STATIC SHAPE) -->
+              <text x="8" y="258" class="ld-band-tag" fill="#009E73">TEST TIME — SINGLE STATIC SHAPE (NO VLM)</text>
+
+              <!-- Single Static Cloud Card (identical 148x84 input card) -->
+              <g transform="translate(8, 289)">
+                <rect x="0" y="0" width="148" height="84" rx="10" fill="#F8FAFC" stroke="#DCE3EC" stroke-width="1.2"></rect>
+                <text x="74" y="22" text-anchor="middle" class="ld-sub">1 Static Cloud</text>
+                <!-- Monochrome static point cloud silhouette -->
+                <g fill="#94A3B8" transform="translate(0, 8)">
+                  <circle cx="35" cy="44" r="2.2"></circle><circle cx="44" cy="40" r="2.2"></circle><circle cx="53" cy="46" r="2.2"></circle>
+                  <circle cx="63" cy="42" r="2.2"></circle><circle cx="73" cy="44" r="2.2"></circle><circle cx="83" cy="39" r="2.2"></circle>
+                  <circle cx="93" cy="45" r="2.2"></circle><circle cx="103" cy="41" r="2.2"></circle><circle cx="113" cy="45" r="2.2"></circle>
+                  <circle cx="39" cy="54" r="2.2"></circle><circle cx="51" cy="55" r="2.2"></circle><circle cx="67" cy="53" r="2.2"></circle>
+                  <circle cx="81" cy="55" r="2.2"></circle><circle cx="97" cy="53" r="2.2"></circle><circle cx="109" cy="54" r="2.2"></circle>
+                </g>
+              </g>
+
+              <!-- Connector -->
+              <line x1="158" y1="331" x2="208" y2="331" stroke="#0072B2" stroke-width="2" stroke-dasharray="5 5" class="ld-flow"></line>
+
+              <!-- Trained Encoder -->
+              <g transform="translate(212, 283)">
+                <rect x="0" y="0" width="152" height="96" rx="12" fill="#EEF6FB" stroke="#0072B2" stroke-width="1.8"></rect>
+                <text x="76" y="44" text-anchor="middle" class="ld-box-title" fill="#0072B2">Trained</text>
+                <text x="76" y="66" text-anchor="middle" class="ld-box-title" fill="#0072B2">Encoder</text>
+              </g>
+
+              <!-- Fan-out to 3 Semantic Readouts -->
+              <path d="M366 312 C394 312 396 300 420 300" fill="none" stroke="#0072B2" stroke-width="2" marker-end="url(#ld-arr-blue)"></path>
+              <line x1="366" y1="331" x2="626" y2="331" stroke="#009E73" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.55"></line>
+              <path d="M366 350 C394 350 396 362 420 362" fill="none" stroke="#C48400" stroke-width="2" marker-end="url(#ld-arr-amber)"></path>
+
+              <!-- Readout 1: Rigid Parts & Tree -->
+              <g transform="translate(426, 276)">
+                <rect x="0" y="0" width="188" height="110" rx="12" fill="#FFFFFF" stroke="#0072B2" stroke-width="1.5"></rect>
+                <text x="16" y="26" class="ld-box-title" fill="#0072B2">Parts &amp; Hierarchy</text>
+                <text x="16" y="45" class="ld-sub">Cluster continuous field</text>
+                <!-- Mini tree -->
+                <line x1="32" y1="78" x2="90" y2="78" stroke="#1E293B" stroke-width="2"></line>
+                <line x1="90" y1="78" x2="148" y2="78" stroke="#1E293B" stroke-width="2"></line>
+                <circle cx="32" cy="78" r="10" fill="#6FA8FF" stroke="#1E293B" stroke-width="1.5"></circle>
+                <circle cx="90" cy="78" r="10" fill="#F0509A" stroke="#1E293B" stroke-width="1.5"></circle>
+                <circle cx="148" cy="78" r="10" fill="#FFB366" stroke="#1E293B" stroke-width="1.5"></circle>
+              </g>
+
+              <!-- Readout 2: Joint Axes (Twist Field) -->
+              <g transform="translate(634, 276)">
+                <rect x="0" y="0" width="188" height="110" rx="12" fill="#FFFFFF" stroke="#009E73" stroke-width="1.5"></rect>
+                <text x="16" y="26" class="ld-box-title" fill="#009E73">Joint Axes &amp; MST</text>
+                <text x="16" y="45" class="ld-sub">Per-point twist field</text>
+                <!-- Hinge & Slide glyphs -->
+                <line x1="48" y1="62" x2="48" y2="96" stroke="#009E73" stroke-width="2.4"></line>
+                <path d="M32 76 A18 10 0 1 1 64 76" fill="none" stroke="#0072B2" stroke-width="1.8"></path>
+                <text x="48" y="104" text-anchor="middle" class="ld-micro" fill="#475569">Hinge</text>
+                <line x1="112" y1="79" x2="156" y2="79" stroke="#D55E00" stroke-width="2.4" marker-end="url(#ld-arr-orange)"></line>
+                <text x="134" y="104" text-anchor="middle" class="ld-micro" fill="#475569">Slide</text>
+              </g>
+
+              <!-- Readout 3: Barrier Motion Limits -->
+              <g transform="translate(842, 276)">
+                <rect x="0" y="0" width="190" height="110" rx="12" fill="#FFFFFF" stroke="#E69F00" stroke-width="1.5"></rect>
+                <text x="16" y="26" class="ld-box-title" fill="#B87D00">Barrier Limits</text>
+                <text x="16" y="45" class="ld-sub">Latent flow → B(z(u)) = 0</text>
+                <!-- Mini barrier curve with animated pulse -->
+                <line x1="18" y1="80" x2="172" y2="80" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="4 3"></line>
+                <path d="M24,62 Q95,126 166,62" fill="none" stroke="#0072B2" stroke-width="2.4"></path>
+                <circle cx="52" cy="80" r="4.5" fill="#D55E00"></circle>
+                <circle cx="138" cy="80" r="4.5" fill="#D55E00"></circle>
+                <circle cx="95" cy="94" r="4" fill="#0072B2" class="ld-pulse"></circle>
+                <text x="52" y="72" text-anchor="end" class="ld-micro" fill="#D55E00">û<tspan dy="2.5" font-size="75%">lo</tspan></text>
+                <text x="138" y="72" text-anchor="start" class="ld-micro" fill="#D55E00">û<tspan dy="2.5" font-size="75%">hi</tspan></text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Surflo-style 3 Ultra-Crisp Numbered Takeaways -->
+          <div class="three-points">
+            <div class="point-item">
+              <span class="point-num">01</span>
+              <p><strong>Pure 3D geometry.</strong> Motion is seen only during training; at test time a single static shape suffices—no VLM, no rendered views.</p>
+            </div>
+            <div class="point-item">
+              <span class="point-num">02</span>
+              <p><strong>Tree-structured continuous field.</strong> Cross-pose contrast groups rigid parts and separates them by kinematic hops, yielding parts, axes, and nested trees in one pass.</p>
+            </div>
+            <div class="point-item">
+              <span class="point-num">03</span>
+              <p><strong>Inspectable latent barrier.</strong> Flowing a joint's latent outward traces a curve whose zero crossings give physical stops—or stay negative for unbounded 360° joints.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 02 Kinematic Hierarchy ============ -->
+      <section class="section" id="hierarchy">
+        <div class="container">
+          <div class="sec-head">
+            <span class="sec-num">02</span>
+            <h2>Features split along the kinematic chain</h2>
+            <span class="sec-rule" aria-hidden="true"></span>
+          </div>
+          <p class="sec-lede">
+            Because the tree-distance margin separates links by how many joints lie between them, querying
+            <span class="brand-name">Pantin</span> with more clusters peels an object down its kinematic chain rather than
+            slicing space arbitrarily—without re-encoding the shape.
+          </p>
+
+          <div id="hierarchy-explorer" data-widget="hierarchy-explorer"></div>
+        </div>
+      </section>
+
+      <!-- ============ 03 Cross-Pose & Cross-Category Correspondence ============ -->
+      <section class="section" id="correspondence">
+        <div class="container">
+          <div class="sec-head">
+            <span class="sec-num">03</span>
+            <h2>Consistent across poses and object categories</h2>
+            <span class="sec-rule" aria-hidden="true"></span>
+          </div>
+          <p class="sec-lede">
+            Training on motion pairs teaches <span class="brand-name">Pantin</span> kinematic role rather than static
+            coordinates. Click any point on the query shape: <span class="brand-name">Pantin</span> tracks the exact same
+            moving part across wide articulations (<strong>97.5%</strong> vs. 90.2% for PartField) and aligns analogous
+            hinged doors across completely different categories (<strong>81%</strong> vs. 64%).
+          </p>
+
+          <div id="correspondence-3d" data-widget="correspondence-3d" data-fallback-src="static/images/cross_correspondence.webp"></div>
+        </div>
+      </section>
+
+      <!-- ============ 04 Inspectable Motion Limits ============ -->
+      <section class="section" id="motion-limits">
+        <div class="container">
+          <div class="sec-head">
+            <span class="sec-num">04</span>
+            <h2>Inspectable motion limits via a latent barrier</h2>
+            <span class="sec-rule" aria-hidden="true"></span>
+          </div>
+          <p class="sec-lede">
+            Regressing two scalar bounds hides ambiguity and breaks on free-spinning joints. Instead,
+            <span class="brand-name">Pantin</span> flows each joint's latent outward from the observed pose
+            (<em>u</em> = 0) and evaluates a barrier <em>B</em>(<em>ẑ</em>(<em>u</em>)): negative inside valid motion,
+            crossing zero at physical stops, and staying strictly negative for unbounded 360° joints. Drag past the stops to
+            see the violation zone.
+          </p>
+
+          <div id="barrier-explorer" data-widget="barrier-explorer"></div>
+        </div>
+      </section>
+
+      <!-- ============ 05 Comparison with Particulate ============ -->
+      <section class="section" id="baselines">
+        <div class="container">
+          <div class="sec-head">
+            <span class="sec-num">05</span>
+            <h2>Comparison with Particulate</h2>
+            <span class="sec-rule" aria-hidden="true"></span>
+          </div>
+          <p class="sec-lede">
+            On Lightwheel, ACD, and depth-2 Artiverse shapes, slot-based predictors merge stacked drawers, rip
+            control panels off with oven doors, or flatten nested sub-parts onto the root. Orbit either view below—both
+            cameras and sliders move in lockstep.
+          </p>
+
+          <div id="compare-3d" data-widget="compare-3d" data-fallback-src="static/images/gallery.webp"></div>
+        </div>
+      </section>
+
+      <!-- ============ 06 Zero-Shot Transfer to Gaussian Splats ============ -->
+      <section class="section" id="real-world">
+        <div class="container">
+          <div class="sec-head">
+            <span class="sec-num">06</span>
+            <h2>Zero-shot transfer to Gaussian splats</h2>
+            <span class="sec-rule" aria-hidden="true"></span>
+          </div>
+          <p class="sec-lede">
+            Because <span class="brand-name">Pantin</span> operates directly on oriented 3D points, the exact same
+            checkpoint transfers with zero retraining to back-projected 3D Gaussian splats—predicting rigid parts, joint
+            axes, and motion in a single feed-forward pass without two-state optimization.
+          </p>
+
+          <div class="splat-showcase" data-splat-showcase>
+            <div class="splat-selector" role="tablist" aria-label="Gaussian splat scene">
+              <div class="pantin-pills">
+                <button type="button" class="pantin-pill is-active" role="tab" aria-selected="true" data-splat-idx="0">Fridge</button>
+                <button type="button" class="pantin-pill" role="tab" aria-selected="false" data-splat-idx="1">Oven</button>
+                <button type="button" class="pantin-pill" role="tab" aria-selected="false" data-splat-idx="2">Drawer</button>
+                <button type="button" class="pantin-pill" role="tab" aria-selected="false" data-splat-idx="3">Washer</button>
+              </div>
+            </div>
+
+            <div class="splat-grid">
+              <figure class="splat-item is-active" data-splat-item="0">
+                <video autoplay loop muted playsinline preload="metadata" aria-label="Animated real indoor fridge Gaussian splat articulated by Pantin">
+                  <source src="static/videos/splat_real_fridge.mp4" type="video/mp4">
+                </video>
+                <figcaption>Real capture — Fridge</figcaption>
+              </figure>
+
+              <figure class="splat-item" data-splat-item="1">
+                <video autoplay loop muted playsinline preload="metadata" aria-label="Animated PARIS oven Gaussian splat articulated by Pantin">
+                  <source src="static/videos/splat_paris_oven.mp4" type="video/mp4">
+                </video>
+                <figcaption>PARIS — Oven</figcaption>
+              </figure>
+
+              <figure class="splat-item" data-splat-item="2">
+                <video autoplay loop muted playsinline preload="metadata" aria-label="Animated PARIS storage drawer Gaussian splat articulated by Pantin">
+                  <source src="static/videos/splat_paris_drawer.mp4" type="video/mp4">
+                </video>
+                <figcaption>PARIS — Drawer</figcaption>
+              </figure>
+
+              <figure class="splat-item" data-splat-item="3">
+                <video autoplay loop muted playsinline preload="metadata" aria-label="Animated PARIS washer Gaussian splat articulated by Pantin">
+                  <source src="static/videos/splat_paris_washer.mp4" type="video/mp4">
+                </video>
+                <figcaption>PARIS — Washer</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 07 Numbers & Speed ============ -->
+      <section class="section" id="numbers">
+        <div class="container">
+          <div class="sec-head">
+            <span class="sec-num">07</span>
+            <h2>Numbers &amp; inference speed</h2>
+            <span class="sec-rule" aria-hidden="true"></span>
+          </div>
+          <p class="sec-lede">
+            Across <strong>Lightwheel</strong>, <strong>ACD</strong>, <strong>PartNet-Mobility</strong>, and depth-≥2
+            nested chains, <span class="brand-name">Pantin</span> leads geometry-only baselines—even without
+            ground-truth <em>K</em>—and competes with minutes-long VLM pipelines in <strong>less than 10 s</strong> per shape.
+          </p>
+
+          <!-- Surflo-style Tabbed Horizontal Bar Charts (mounted by widgets.js) -->
+          <div id="numbers-charts" data-widget="numbers-charts"></div>
+
+          <!-- Streamlined Runtime vs Recall Pareto Chart (single-pose clean by default) -->
+          <div class="pareto-section-gap" id="pareto-chart" data-widget="pareto-chart"></div>
+
+          <!-- Collapsible Full Paper Tables for Reviewers -->
+          <details class="table-drawer">
+            <summary>View full paper tables (Tables 1 &amp; 2, including mIoU and Axis Error)</summary>
+            <div class="table-scroll">
+              <table class="results-table">
+                <thead>
+                  <tr>
+                    <th rowspan="2" class="col-method">Method</th>
+                    <th rowspan="2" class="col-cond">Condition</th>
+                    <th colspan="5" class="bench-sep">Lightwheel</th>
+                    <th colspan="5" class="bench-sep">ACD</th>
+                    <th colspan="5" class="bench-sep">PartNet-Mobility</th>
+                  </tr>
+                  <tr>
+                    <th class="bench-sep">gIoU ↑</th><th>mIoU ↑</th><th>Art. ↑</th><th>AE ↓</th><th>JR@10 ↑</th>
+                    <th class="bench-sep">gIoU ↑</th><th>mIoU ↑</th><th>Art. ↑</th><th>AE ↓</th><th>JR@10 ↑</th>
+                    <th class="bench-sep">gIoU ↑</th><th>mIoU ↑</th><th>Art. ↑</th><th>AE ↓</th><th>JR@10 ↑</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="group-row"><td colspan="17">VLM-guided</td></tr>
+                  <tr>
+                    <td class="col-method">Instruct-Particulate<sup>†</sup></td><td class="col-cond">Tree, pts</td>
+                    <td class="bench-sep">0.583</td><td>0.724</td><td>0.542</td><td>13.9</td><td class="na-cell">–</td>
+                    <td class="bench-sep na-cell">–</td><td class="na-cell">–</td><td class="na-cell">–</td><td class="na-cell">–</td><td class="na-cell">–</td>
+                    <td class="bench-sep na-cell">–</td><td class="na-cell">–</td><td class="na-cell">–</td><td class="na-cell">–</td><td class="na-cell">–</td>
+                  </tr>
+                  <tr>
+                    <td class="col-method">GRAM</td><td class="col-cond">Parts, joints</td>
+                    <td class="bench-sep">0.332</td><td>0.580</td><td>0.313</td><td>13.1</td><td>34.9</td>
+                    <td class="bench-sep">0.434</td><td>0.604</td><td>0.421</td><td>13.8</td><td>44.3</td>
+                    <td class="bench-sep">0.408</td><td>0.637</td><td>0.402</td><td>10.0</td><td>28.3</td>
+                  </tr>
+                  <tr>
+                    <td class="col-method">PhysX-Anything</td><td class="col-cond">Image</td>
+                    <td class="bench-sep">−0.060</td><td>0.305</td><td>−0.068</td><td>41.7</td><td>26.9</td>
+                    <td class="bench-sep">0.140</td><td>0.451</td><td>0.135</td><td>32.2</td><td>28.6</td>
+                    <td class="bench-sep">0.292</td><td>0.499</td><td>0.282</td><td>20.7</td><td>51.2</td>
+                  </tr>
+                  <tr>
+                    <td class="col-method">URDF-Anything+</td><td class="col-cond">Image</td>
+                    <td class="bench-sep">0.050</td><td>0.378</td><td>0.045</td><td>52.5</td><td>9.0</td>
+                    <td class="bench-sep">0.194</td><td>0.462</td><td>0.191</td><td>50.6</td><td>14.6</td>
+                    <td class="bench-sep">0.357</td><td>0.565</td><td>0.347</td><td>37.3</td><td>26.5</td>
+                  </tr>
+                  <tr class="group-row"><td colspan="17">Geometry only</td></tr>
+                  <tr>
+                    <td class="col-method">PartField</td><td class="col-cond"><em>K</em> (GT)</td>
+                    <td class="bench-sep">0.079</td><td>0.264</td><td class="na-cell">n/a</td><td class="na-cell">n/a</td><td class="na-cell">n/a</td>
+                    <td class="bench-sep">0.284</td><td>0.438</td><td class="na-cell">n/a</td><td class="na-cell">n/a</td><td class="na-cell">n/a</td>
+                    <td class="bench-sep">0.183</td><td>0.361</td><td class="na-cell">n/a</td><td class="na-cell">n/a</td><td class="na-cell">n/a</td>
+                  </tr>
+                  <tr>
+                    <td class="col-method">FAMOS<sup>‡</sup></td><td class="col-cond">pred. <em>K</em></td>
+                    <td class="bench-sep">0.031</td><td>0.285</td><td>0.027</td><td>54.2</td><td>10.7</td>
+                    <td class="bench-sep">0.133</td><td>0.372</td><td>0.131</td><td>52.8</td><td>12.4</td>
+                    <td class="bench-sep">0.299</td><td>0.477</td><td>0.292</td><td>48.0</td><td>25.3</td>
+                  </tr>
+                  <tr>
+                    <td class="col-method">Particulate</td><td class="col-cond">pred. <em>K</em></td>
+                    <td class="bench-sep">0.332</td><td>0.576</td><td>0.305</td><td>20.9</td><td>35.2</td>
+                    <td class="bench-sep">0.345</td><td>0.542</td><td>0.337</td><td>35.9</td><td>30.1</td>
+                    <td class="bench-sep">0.880</td><td>0.884</td><td>0.843</td><td>0.1</td><td>99.4</td>
+                  </tr>
+                  <tr class="row-ours">
+                    <td class="col-method"><span class="brand-name">Pantin</span> (<em>K</em>-free)</td><td class="col-cond">none</td>
+                    <td class="bench-sep">0.510</td><td>–</td><td>–</td><td>–</td><td>49.9</td>
+                    <td class="bench-sep">0.606</td><td>–</td><td>–</td><td>–</td><td>–</td>
+                    <td class="bench-sep">0.921</td><td>–</td><td>–</td><td>–</td><td>–</td>
+                  </tr>
+                  <tr class="row-ours">
+                    <td class="col-method"><strong><span class="brand-name">Pantin</span> (Ours)</strong></td><td class="col-cond"><em>K</em> (GT)</td>
+                    <td class="bench-sep"><strong>0.510</strong></td><td><strong>0.664</strong></td><td><strong>0.482</strong></td><td>26.0</td><td><strong>57.0</strong></td>
+                    <td class="bench-sep"><strong>0.638</strong></td><td><strong>0.733</strong></td><td><strong>0.629</strong></td><td>53.4</td><td><strong>34.5</strong></td>
+                    <td class="bench-sep"><strong>0.927</strong></td><td><strong>0.936</strong></td><td><strong>0.896</strong></td><td>5.7</td><td>90.4</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-caption">
+              <sup>†</sup>Quoted from Instruct-Particulate (commercial VLM API). <sup>‡</sup>FAMOS uses GT ranges for Art.
+              <em>K</em>-free row reports best automatic clustering per benchmark (Merge-16 on Lightwheel, HDBSCAN on ACD,
+              Silhouette on PartNet-Mobility).
             </p>
-          </div>
-
-          <h2 class="section-title">Abstract</h2>
-          <p>
-            Predicting the kinematics of objects from a single static pose is an ambiguous problem. When it
-            stands still, a closet door may slide or swing. Recent methods resolve this ambiguity with the
-            semantic knowledge of Vision-Language Models (VLMs), which look at the objects through rendered
-            views. In this paper, we ask how much of the articulated structure can be recovered from 3D
-            geometry alone. To address this question, we present Pantin, an encoder that sees motion only
-            during training, through a contrastive objective on two poses of the same object. Two points that
-            move together get similar features, while the features of two parts drift apart with the number
-            of joints between them. At test time, Pantin derives all the kinematic properties of an object
-            from a single static shape. Features are clustered to recover the articulated parts, joints are
-            read from a predicted twist field, and motion limits from a barrier function that can be plotted
-            and inspected. Given the number of parts, Pantin recovers parts more accurately than geometry-only
-            baselines on three benchmarks, and competes with VLM-guided models on this task. On nested moving
-            parts, it captures the kinematic structure more accurately than both. Pantin also generalizes to
-            real-world data such as back-projected Gaussian splats without retraining, and its features split
-            an object into finer parts along its kinematic chain.
-          </p>
+          </details>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ============ BibTeX ============ -->
-    <section class="section" id="BibTeX">
-      <div class="container">
-        <div class="bibtex-wrap">
-          <div class="bibtex-header">
-            <h2 class="section-title">BibTeX</h2>
+      <!-- ============ 08 Failure Cases ============ -->
+      <section class="section" id="limitations">
+        <div class="container">
+          <div class="sec-head">
+            <span class="sec-num">08</span>
+            <h2>Failure cases</h2>
+            <span class="sec-rule" aria-hidden="true"></span>
+          </div>
+          <p class="sec-lede">
+            Predicting articulation from static 3D geometry alone leaves three recurring ambiguities: flush rest-pose
+            drawers whose outline resembles drop-front doors, symmetric doors whose hinge axis flips by 90°, and tiny
+            sub-parts (&lt;1% surface area) whose twist signal merges into the static body. Inspect each mode live below
+            alongside ground truth.
+          </p>
+
+          <div id="failures-3d" data-widget="failures-3d" data-fallback-src="static/images/failure_cases.webp"></div>
+
+          <div class="three-points">
+            <div class="point-item">
+              <span class="point-num">01</span>
+              <p><strong>Small parts (&lt;1% area).</strong> Tiny knobs and buttons carry weak twist signal and account for 63% of missed Lightwheel joints.</p>
+            </div>
+            <div class="point-item">
+              <span class="point-num">02</span>
+              <p><strong>Many-part assemblies.</strong> Segmentation drops from 0.79 gIoU on 3-part objects to 0.36 on 6–8 parts.</p>
+            </div>
+            <div class="point-item">
+              <span class="point-num">03</span>
+              <p><strong>Flush rest-pose ambiguity.</strong> At rest, flush drawers and hinged doors look geometrically identical (56% of ACD slides predicted as hinges).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 09 Citation ============ -->
+      <section class="section" id="BibTeX">
+        <div class="container">
+          <div class="sec-head">
+            <span class="sec-num">09</span>
+            <h2>Citation</h2>
+            <span class="sec-rule" aria-hidden="true"></span>
+          </div>
+          <div class="bibtex-wrap">
             <button class="copy-bibtex-btn" type="button" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
-              <i class="fas fa-copy" aria-hidden="true"></i>
               <span class="copy-text">Copy</span>
             </button>
-          </div>
-          <pre id="bibtex-code"><code>@article{martinez2026pantin,
-  title   = {Pantin: Predicting 3D Articulations From Continuous Representations},
-  author  = {Louis Martinez and Maks Ovsjanikov},
-  journal = {arXiv preprint arXiv:XXXX.XXXXX},
-  year    = {2026},
-  url     = {https://lmartinez2001.github.io/pantin}
+            <pre id="bibtex-code"><code>@article{Martinez2026Pantin,
+  title={Pantin: Predicting 3D Articulations From Continuous Representations},
+  author={Louis Martinez and Maks Ovsjanikov},
+  journal={arXiv preprint arXiv:2612.27679},
+  year={2026},
+  url={https://arxiv.org/abs/2612.27679}
 }</code></pre>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <footer class="footer">
-      <div class="container">
-        <p>
-          <a href="https://lmartinez2001.github.io/">Louis Martinez</a> &middot;
-          Built in the style of <a href="https://filtr-topology.github.io/" target="_blank" rel="noopener noreferrer">FILTR</a>.
-        </p>
-        <p>
-          Anonymous website statistics are collected using Cloudflare Web Analytics. No personal data is collected.
-        </p>
-      </div>
-    </footer>
-  </main>
+      <!-- ============ Footer ============ -->
+      <footer class="footer">
+        <div class="container">
+          <p>
+            <span class="brand-name">Pantin</span> — Louis Martinez &amp; Maks Ovsjanikov,
+            <a href="https://lmartinez2001.github.io/">lmartinez2001.github.io</a>,
+            <a rel="license noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>
+          </p>
+          <p class="footer-analytics-note">
+            Privacy notice: this page uses privacy-first, cookie-free visit counting via Cloudflare Web Analytics (no cookies, no personal data, no cross-site tracking).
+          </p>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Cloudflare Web Analytics -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "447cda4250384732a7891225ed914cc6"}'></script>
 
 </body>
-
 </html>

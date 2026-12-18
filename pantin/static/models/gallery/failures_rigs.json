@@ -1,0 +1,601 @@
+{
+  "objects": [
+    {
+      "id": "slide_as_hinge",
+      "uid": "037f34132f162235d80ce46f67c4fa2238d94da0",
+      "dataset": "acd_test",
+      "title": "Slide read as hinge",
+      "ours_meta": "Both drawers predicted as drop-front hinges",
+      "gt_meta": "Two prismatic sliding drawers",
+      "glb": "gallery/fail_slide_as_hinge.glb",
+      "camera": {
+        "position": [
+          2.2,
+          0.9,
+          2.75
+        ],
+        "target": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fov": 36
+      },
+      "modes": {
+        "ours": {
+          "label": "Pantin",
+          "joints": [
+            {
+              "id": 0,
+              "name": "body",
+              "node": "patch_2",
+              "nodes": [
+                "patch_2"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "fixed",
+              "axis": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.0
+              ],
+              "color": "#D9A520"
+            },
+            {
+              "id": 1,
+              "name": "part_1",
+              "node": "patch_1",
+              "nodes": [
+                "patch_1"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "revolute",
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                -0.003255,
+                -0.602158,
+                0.66724
+              ],
+              "range": [
+                0.000818,
+                1.983922
+              ],
+              "color": "#0072B2"
+            },
+            {
+              "id": 2,
+              "name": "part_2",
+              "node": "patch_0",
+              "nodes": [
+                "patch_0"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "revolute",
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.015429,
+                0.201852,
+                0.53154
+              ],
+              "range": [
+                -0.127836,
+                1.604638
+              ],
+              "color": "#D55E00"
+            }
+          ]
+        },
+        "gt": {
+          "label": "Ground Truth",
+          "joints": [
+            {
+              "id": 0,
+              "name": "part_0",
+              "node": "patch_0",
+              "nodes": [
+                "patch_0"
+              ],
+              "parent": 2,
+              "depth": 1,
+              "type": "prismatic",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.750256
+              ],
+              "color": "#D55E00"
+            },
+            {
+              "id": 1,
+              "name": "part_1",
+              "node": "patch_1",
+              "nodes": [
+                "patch_1"
+              ],
+              "parent": 2,
+              "depth": 1,
+              "type": "prismatic",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.750256
+              ],
+              "color": "#0072B2"
+            },
+            {
+              "id": 2,
+              "name": "body",
+              "node": "patch_2",
+              "nodes": [
+                "patch_2"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "fixed",
+              "axis": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.0
+              ],
+              "color": "#D9A520"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "wrong_axis",
+      "uid": "112dc87e26450400941c6eaff60866bc19badc64",
+      "dataset": "acd_test",
+      "title": "Wrong hinge axis",
+      "ours_meta": "Left door hinges downward about a horizontal axis",
+      "gt_meta": "Both doors swing sideways on vertical hinges",
+      "glb": "gallery/fail_wrong_axis.glb",
+      "camera": {
+        "position": [
+          -2.05,
+          0.72,
+          2.65
+        ],
+        "target": [
+          0.0,
+          -0.05,
+          0.0
+        ],
+        "fov": 36
+      },
+      "modes": {
+        "ours": {
+          "label": "Pantin",
+          "joints": [
+            {
+              "id": 0,
+              "name": "body",
+              "node": "patch_2",
+              "nodes": [
+                "patch_2"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "fixed",
+              "axis": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.0
+              ],
+              "color": "#D9A520"
+            },
+            {
+              "id": 1,
+              "name": "part_1",
+              "node": "patch_1",
+              "nodes": [
+                "patch_1"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "revolute",
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                -0.34703,
+                -0.507397,
+                0.258123
+              ],
+              "range": [
+                0.038973,
+                1.595609
+              ],
+              "color": "#D55E00"
+            },
+            {
+              "id": 2,
+              "name": "part_2",
+              "node": "patch_0",
+              "nodes": [
+                "patch_0"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "revolute",
+              "axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "pivot": [
+                0.370503,
+                -0.266057,
+                0.190218
+              ],
+              "range": [
+                -0.000491,
+                1.618389
+              ],
+              "color": "#0072B2"
+            }
+          ]
+        },
+        "gt": {
+          "label": "Ground Truth",
+          "joints": [
+            {
+              "id": 0,
+              "name": "part_0",
+              "node": "patch_0",
+              "nodes": [
+                "patch_0"
+              ],
+              "parent": 2,
+              "depth": 1,
+              "type": "revolute",
+              "axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "pivot": [
+                0.581069,
+                0.0,
+                0.246729
+              ],
+              "range": [
+                0.0,
+                1.570796
+              ],
+              "color": "#0072B2"
+            },
+            {
+              "id": 1,
+              "name": "part_1",
+              "node": "patch_1",
+              "nodes": [
+                "patch_1"
+              ],
+              "parent": 2,
+              "depth": 1,
+              "type": "revolute",
+              "axis": [
+                0.0,
+                -1.0,
+                0.0
+              ],
+              "pivot": [
+                -0.58108,
+                0.0,
+                0.246729
+              ],
+              "range": [
+                0.0,
+                1.570796
+              ],
+              "color": "#D55E00"
+            },
+            {
+              "id": 2,
+              "name": "body",
+              "node": "patch_2",
+              "nodes": [
+                "patch_2"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "fixed",
+              "axis": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.0
+              ],
+              "color": "#D9A520"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "missed_small",
+      "uid": "Toaster033",
+      "dataset": "lightwheel",
+      "title": "Missed small part",
+      "ours_meta": "Lever & knob recovered; tiny bottom button merged into body",
+      "gt_meta": "Lever, continuous knob, and bottom push-button",
+      "glb": "gallery/fail_missed_small.glb",
+      "camera": {
+        "position": [
+          -1.85,
+          0.58,
+          2.35
+        ],
+        "target": [
+          0.0,
+          -0.05,
+          0.1
+        ],
+        "fov": 36
+      },
+      "modes": {
+        "ours": {
+          "label": "Pantin",
+          "joints": [
+            {
+              "id": 0,
+              "name": "body",
+              "node": "patch_0",
+              "nodes": [
+                "patch_0",
+                "patch_1"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "fixed",
+              "axis": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.0
+              ],
+              "color": "#D9A520"
+            },
+            {
+              "id": 1,
+              "name": "part_1",
+              "node": "patch_2",
+              "nodes": [
+                "patch_2"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "revolute",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pivot": [
+                0.007909,
+                -0.305343,
+                0.901143
+              ],
+              "range": [
+                0.0,
+                4.712389
+              ],
+              "color": "#0072B2"
+            },
+            {
+              "id": 2,
+              "name": "part_2",
+              "node": "patch_3",
+              "nodes": [
+                "patch_3"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "prismatic",
+              "axis": [
+                0.0,
+                -1.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                -0.008696,
+                0.081868
+              ],
+              "color": "#D55E00"
+            }
+          ]
+        },
+        "gt": {
+          "label": "Ground Truth",
+          "joints": [
+            {
+              "id": 0,
+              "name": "body",
+              "node": "patch_0",
+              "nodes": [
+                "patch_0"
+              ],
+              "parent": -1,
+              "depth": 0,
+              "type": "fixed",
+              "axis": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.0
+              ],
+              "color": "#D9A520"
+            },
+            {
+              "id": 1,
+              "name": "part_1",
+              "node": "patch_1",
+              "nodes": [
+                "patch_1"
+              ],
+              "parent": 0,
+              "depth": 1,
+              "type": "prismatic",
+              "axis": [
+                -0.0,
+                0.0,
+                -1.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.006038
+              ],
+              "color": "#009E73"
+            },
+            {
+              "id": 2,
+              "name": "part_2",
+              "node": "patch_2",
+              "nodes": [
+                "patch_2"
+              ],
+              "parent": 0,
+              "depth": 1,
+              "type": "revolute",
+              "axis": [
+                -0.0,
+                0.0,
+                -1.0
+              ],
+              "pivot": [
+                -1.3e-05,
+                -0.321855,
+                0.0
+              ],
+              "range": [
+                0.0,
+                5.585053
+              ],
+              "color": "#0072B2"
+            },
+            {
+              "id": 3,
+              "name": "part_3",
+              "node": "patch_3",
+              "nodes": [
+                "patch_3"
+              ],
+              "parent": 0,
+              "depth": 1,
+              "type": "prismatic",
+              "axis": [
+                0.0,
+                -1.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "range": [
+                0.0,
+                0.362256
+              ],
+              "color": "#D55E00"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

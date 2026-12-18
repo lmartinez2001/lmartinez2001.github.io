@@ -1,0 +1,979 @@
+{
+  "source": "Decoded directly from Pantin paper SVG plots (paper/inkscape/barrier.svg and barrier_cases.svg); extended smoothly beyond |u| > 1.2 for full [-1.5, 1.5] exploration.",
+  "u_min": -1.5,
+  "u_max": 1.5,
+  "joints": {
+    "revolute": {
+      "id": "revolute",
+      "label": "Revolute hinge",
+      "object": "Hinged Door",
+      "unit_scale": "\u03c0 rad (180\u00b0 per unit u)",
+      "images": {
+        "lo": "static/images/barrier_rev_lo.webp",
+        "in": "static/images/barrier_rev_in.webp",
+        "hi": "static/images/barrier_rev_hi.webp"
+      },
+      "summary": "Hinged door predicted from a half-open input pose (u = 0). The barrier stays negative inside [\u00fb_lo, \u00fb_hi] and crosses zero at the closed and open limits.",
+      "bounded": true,
+      "u_lo": -0.251,
+      "u_hi": 0.243,
+      "target_lo": -0.25,
+      "target_hi": 0.25,
+      "samples": [
+        {
+          "u": -1.5,
+          "pred": 0.0989,
+          "target": 1.25
+        },
+        {
+          "u": -1.45,
+          "pred": 0.1018,
+          "target": 1.2
+        },
+        {
+          "u": -1.4,
+          "pred": 0.1051,
+          "target": 1.15
+        },
+        {
+          "u": -1.35,
+          "pred": 0.109,
+          "target": 1.1
+        },
+        {
+          "u": -1.3,
+          "pred": 0.1135,
+          "target": 1.05
+        },
+        {
+          "u": -1.25,
+          "pred": 0.1187,
+          "target": 1.0
+        },
+        {
+          "u": -1.2,
+          "pred": 0.1248,
+          "target": 0.95
+        },
+        {
+          "u": -1.15,
+          "pred": 0.281,
+          "target": 0.9
+        },
+        {
+          "u": -1.1,
+          "pred": 0.4736,
+          "target": 0.85
+        },
+        {
+          "u": -1.05,
+          "pred": 0.6246,
+          "target": 0.8
+        },
+        {
+          "u": -1.0,
+          "pred": 0.7353,
+          "target": 0.75
+        },
+        {
+          "u": -0.95,
+          "pred": 0.835,
+          "target": 0.7
+        },
+        {
+          "u": -0.9,
+          "pred": 0.9198,
+          "target": 0.65
+        },
+        {
+          "u": -0.85,
+          "pred": 0.949,
+          "target": 0.6
+        },
+        {
+          "u": -0.8,
+          "pred": 0.9259,
+          "target": 0.55
+        },
+        {
+          "u": -0.75,
+          "pred": 0.8644,
+          "target": 0.5
+        },
+        {
+          "u": -0.7,
+          "pred": 0.7835,
+          "target": 0.45
+        },
+        {
+          "u": -0.65,
+          "pred": 0.7019,
+          "target": 0.4
+        },
+        {
+          "u": -0.6,
+          "pred": 0.6195,
+          "target": 0.35
+        },
+        {
+          "u": -0.55,
+          "pred": 0.5356,
+          "target": 0.3
+        },
+        {
+          "u": -0.5,
+          "pred": 0.4497,
+          "target": 0.25
+        },
+        {
+          "u": -0.45,
+          "pred": 0.3486,
+          "target": 0.2
+        },
+        {
+          "u": -0.4,
+          "pred": 0.2523,
+          "target": 0.15
+        },
+        {
+          "u": -0.35,
+          "pred": 0.1612,
+          "target": 0.1
+        },
+        {
+          "u": -0.3,
+          "pred": 0.0749,
+          "target": 0.05
+        },
+        {
+          "u": -0.25,
+          "pred": -0.0024,
+          "target": 0.0
+        },
+        {
+          "u": -0.2,
+          "pred": -0.0855,
+          "target": -0.05
+        },
+        {
+          "u": -0.15,
+          "pred": -0.1693,
+          "target": -0.1
+        },
+        {
+          "u": -0.1,
+          "pred": -0.2573,
+          "target": -0.15
+        },
+        {
+          "u": -0.05,
+          "pred": -0.35,
+          "target": -0.2
+        },
+        {
+          "u": 0.0,
+          "pred": -0.4361,
+          "target": -0.25
+        },
+        {
+          "u": 0.05,
+          "pred": -0.4182,
+          "target": -0.2
+        },
+        {
+          "u": 0.1,
+          "pred": -0.2992,
+          "target": -0.15
+        },
+        {
+          "u": 0.15,
+          "pred": -0.1785,
+          "target": -0.1
+        },
+        {
+          "u": 0.2,
+          "pred": -0.0607,
+          "target": -0.05
+        },
+        {
+          "u": 0.25,
+          "pred": 0.0079,
+          "target": 0.0
+        },
+        {
+          "u": 0.3,
+          "pred": 0.0592,
+          "target": 0.05
+        },
+        {
+          "u": 0.35,
+          "pred": 0.1012,
+          "target": 0.1
+        },
+        {
+          "u": 0.4,
+          "pred": 0.1358,
+          "target": 0.15
+        },
+        {
+          "u": 0.45,
+          "pred": 0.2678,
+          "target": 0.2
+        },
+        {
+          "u": 0.5,
+          "pred": 0.3821,
+          "target": 0.25
+        },
+        {
+          "u": 0.55,
+          "pred": 0.4772,
+          "target": 0.3
+        },
+        {
+          "u": 0.6,
+          "pred": 0.559,
+          "target": 0.35
+        },
+        {
+          "u": 0.65,
+          "pred": 0.6339,
+          "target": 0.4
+        },
+        {
+          "u": 0.7,
+          "pred": 0.7096,
+          "target": 0.45
+        },
+        {
+          "u": 0.75,
+          "pred": 0.7785,
+          "target": 0.5
+        },
+        {
+          "u": 0.8,
+          "pred": 0.8285,
+          "target": 0.55
+        },
+        {
+          "u": 0.85,
+          "pred": 0.8083,
+          "target": 0.6
+        },
+        {
+          "u": 0.9,
+          "pred": 0.7723,
+          "target": 0.65
+        },
+        {
+          "u": 0.95,
+          "pred": 0.6868,
+          "target": 0.7
+        },
+        {
+          "u": 1.0,
+          "pred": 0.5801,
+          "target": 0.75
+        },
+        {
+          "u": 1.05,
+          "pred": 0.4903,
+          "target": 0.8
+        },
+        {
+          "u": 1.1,
+          "pred": 0.404,
+          "target": 0.85
+        },
+        {
+          "u": 1.15,
+          "pred": 0.3166,
+          "target": 0.9
+        },
+        {
+          "u": 1.2,
+          "pred": 0.22,
+          "target": 0.95
+        },
+        {
+          "u": 1.25,
+          "pred": 0.2093,
+          "target": 1.0
+        },
+        {
+          "u": 1.3,
+          "pred": 0.2,
+          "target": 1.05
+        },
+        {
+          "u": 1.35,
+          "pred": 0.1921,
+          "target": 1.1
+        },
+        {
+          "u": 1.4,
+          "pred": 0.1853,
+          "target": 1.15
+        },
+        {
+          "u": 1.45,
+          "pred": 0.1794,
+          "target": 1.2
+        },
+        {
+          "u": 1.5,
+          "pred": 0.1743,
+          "target": 1.25
+        }
+      ]
+    },
+    "prismatic": {
+      "id": "prismatic",
+      "label": "Prismatic slide",
+      "object": "Desk Drawer",
+      "unit_scale": "1 normalized unit (\u2248 56% of max side)",
+      "images": {
+        "lo": "static/images/barrier_pri_lo.webp",
+        "in": "static/images/barrier_pri_in.webp",
+        "hi": "static/images/barrier_pri_hi.webp"
+      },
+      "summary": "Sliding drawer evaluated with the exact same reduced-coordinate barrier formulation. Zero crossings locate the retracted (\u00fb_lo) and extended (\u00fb_hi) stops.",
+      "bounded": true,
+      "u_lo": -0.258,
+      "u_hi": 0.231,
+      "target_lo": -0.275,
+      "target_hi": 0.275,
+      "samples": [
+        {
+          "u": -1.5,
+          "pred": 0.2651,
+          "target": 1.225
+        },
+        {
+          "u": -1.45,
+          "pred": 0.2728,
+          "target": 1.175
+        },
+        {
+          "u": -1.4,
+          "pred": 0.2818,
+          "target": 1.125
+        },
+        {
+          "u": -1.35,
+          "pred": 0.2922,
+          "target": 1.075
+        },
+        {
+          "u": -1.3,
+          "pred": 0.3042,
+          "target": 1.025
+        },
+        {
+          "u": -1.25,
+          "pred": 0.3183,
+          "target": 0.975
+        },
+        {
+          "u": -1.2,
+          "pred": 0.3346,
+          "target": 0.925
+        },
+        {
+          "u": -1.15,
+          "pred": 0.4258,
+          "target": 0.875
+        },
+        {
+          "u": -1.1,
+          "pred": 0.5514,
+          "target": 0.825
+        },
+        {
+          "u": -1.05,
+          "pred": 0.6722,
+          "target": 0.775
+        },
+        {
+          "u": -1.0,
+          "pred": 0.7777,
+          "target": 0.725
+        },
+        {
+          "u": -0.95,
+          "pred": 0.8746,
+          "target": 0.675
+        },
+        {
+          "u": -0.9,
+          "pred": 0.9163,
+          "target": 0.625
+        },
+        {
+          "u": -0.85,
+          "pred": 0.9153,
+          "target": 0.575
+        },
+        {
+          "u": -0.8,
+          "pred": 0.8761,
+          "target": 0.525
+        },
+        {
+          "u": -0.75,
+          "pred": 0.796,
+          "target": 0.475
+        },
+        {
+          "u": -0.7,
+          "pred": 0.7152,
+          "target": 0.425
+        },
+        {
+          "u": -0.65,
+          "pred": 0.6343,
+          "target": 0.375
+        },
+        {
+          "u": -0.6,
+          "pred": 0.5537,
+          "target": 0.325
+        },
+        {
+          "u": -0.55,
+          "pred": 0.4802,
+          "target": 0.275
+        },
+        {
+          "u": -0.5,
+          "pred": 0.3953,
+          "target": 0.225
+        },
+        {
+          "u": -0.45,
+          "pred": 0.3074,
+          "target": 0.175
+        },
+        {
+          "u": -0.4,
+          "pred": 0.2233,
+          "target": 0.125
+        },
+        {
+          "u": -0.35,
+          "pred": 0.1421,
+          "target": 0.075
+        },
+        {
+          "u": -0.3,
+          "pred": 0.0586,
+          "target": 0.025
+        },
+        {
+          "u": -0.25,
+          "pred": -0.0104,
+          "target": -0.025
+        },
+        {
+          "u": -0.2,
+          "pred": -0.0797,
+          "target": -0.075
+        },
+        {
+          "u": -0.15,
+          "pred": -0.1568,
+          "target": -0.125
+        },
+        {
+          "u": -0.1,
+          "pred": -0.2404,
+          "target": -0.175
+        },
+        {
+          "u": -0.05,
+          "pred": -0.307,
+          "target": -0.225
+        },
+        {
+          "u": 0.0,
+          "pred": -0.2996,
+          "target": -0.275
+        },
+        {
+          "u": 0.05,
+          "pred": -0.2142,
+          "target": -0.225
+        },
+        {
+          "u": 0.1,
+          "pred": -0.121,
+          "target": -0.175
+        },
+        {
+          "u": 0.15,
+          "pred": -0.0601,
+          "target": -0.125
+        },
+        {
+          "u": 0.2,
+          "pred": -0.0213,
+          "target": -0.075
+        },
+        {
+          "u": 0.25,
+          "pred": 0.0116,
+          "target": -0.025
+        },
+        {
+          "u": 0.3,
+          "pred": 0.0399,
+          "target": 0.025
+        },
+        {
+          "u": 0.35,
+          "pred": 0.1722,
+          "target": 0.075
+        },
+        {
+          "u": 0.4,
+          "pred": 0.2801,
+          "target": 0.125
+        },
+        {
+          "u": 0.45,
+          "pred": 0.3682,
+          "target": 0.175
+        },
+        {
+          "u": 0.5,
+          "pred": 0.4504,
+          "target": 0.225
+        },
+        {
+          "u": 0.55,
+          "pred": 0.5414,
+          "target": 0.275
+        },
+        {
+          "u": 0.6,
+          "pred": 0.6279,
+          "target": 0.325
+        },
+        {
+          "u": 0.65,
+          "pred": 0.7101,
+          "target": 0.375
+        },
+        {
+          "u": 0.7,
+          "pred": 0.7849,
+          "target": 0.425
+        },
+        {
+          "u": 0.75,
+          "pred": 0.8198,
+          "target": 0.475
+        },
+        {
+          "u": 0.8,
+          "pred": 0.8033,
+          "target": 0.525
+        },
+        {
+          "u": 0.85,
+          "pred": 0.7762,
+          "target": 0.575
+        },
+        {
+          "u": 0.9,
+          "pred": 0.7112,
+          "target": 0.625
+        },
+        {
+          "u": 0.95,
+          "pred": 0.6107,
+          "target": 0.675
+        },
+        {
+          "u": 1.0,
+          "pred": 0.5007,
+          "target": 0.725
+        },
+        {
+          "u": 1.05,
+          "pred": 0.3892,
+          "target": 0.775
+        },
+        {
+          "u": 1.1,
+          "pred": 0.2769,
+          "target": 0.825
+        },
+        {
+          "u": 1.15,
+          "pred": 0.1688,
+          "target": 0.875
+        },
+        {
+          "u": 1.2,
+          "pred": 0.0691,
+          "target": 0.925
+        },
+        {
+          "u": 1.25,
+          "pred": 0.0657,
+          "target": 0.975
+        },
+        {
+          "u": 1.3,
+          "pred": 0.0628,
+          "target": 1.025
+        },
+        {
+          "u": 1.35,
+          "pred": 0.0603,
+          "target": 1.075
+        },
+        {
+          "u": 1.4,
+          "pred": 0.0582,
+          "target": 1.125
+        },
+        {
+          "u": 1.45,
+          "pred": 0.0563,
+          "target": 1.175
+        },
+        {
+          "u": 1.5,
+          "pred": 0.0547,
+          "target": 1.225
+        }
+      ]
+    },
+    "continuous": {
+      "id": "continuous",
+      "label": "Continuous joint",
+      "object": "Ceiling Fan",
+      "unit_scale": "\u03c0 rad (unbounded full rotation)",
+      "images": {
+        "lo": "static/images/barrier_cfan_lo.webp",
+        "in": "static/images/barrier_cfan_in.webp",
+        "hi": "static/images/barrier_cfan_hi.webp"
+      },
+      "summary": "Unbounded ceiling fan rotor. Because the joint has no physical stops, B(\u1e91(u)) stays strictly negative everywhere and produces no zero crossing.",
+      "bounded": false,
+      "u_lo": null,
+      "u_hi": null,
+      "target_lo": null,
+      "target_hi": null,
+      "samples": [
+        {
+          "u": -1.5,
+          "pred": -0.42,
+          "target": null
+        },
+        {
+          "u": -1.45,
+          "pred": -0.42,
+          "target": null
+        },
+        {
+          "u": -1.4,
+          "pred": -0.42,
+          "target": null
+        },
+        {
+          "u": -1.35,
+          "pred": -0.42,
+          "target": null
+        },
+        {
+          "u": -1.3,
+          "pred": -0.42,
+          "target": null
+        },
+        {
+          "u": -1.25,
+          "pred": -0.42,
+          "target": null
+        },
+        {
+          "u": -1.2,
+          "pred": -0.42,
+          "target": null
+        },
+        {
+          "u": -1.15,
+          "pred": -0.4156,
+          "target": null
+        },
+        {
+          "u": -1.1,
+          "pred": -0.4109,
+          "target": null
+        },
+        {
+          "u": -1.05,
+          "pred": -0.4059,
+          "target": null
+        },
+        {
+          "u": -1.0,
+          "pred": -0.4011,
+          "target": null
+        },
+        {
+          "u": -0.95,
+          "pred": -0.3964,
+          "target": null
+        },
+        {
+          "u": -0.9,
+          "pred": -0.3916,
+          "target": null
+        },
+        {
+          "u": -0.85,
+          "pred": -0.3867,
+          "target": null
+        },
+        {
+          "u": -0.8,
+          "pred": -0.3817,
+          "target": null
+        },
+        {
+          "u": -0.75,
+          "pred": -0.3765,
+          "target": null
+        },
+        {
+          "u": -0.7,
+          "pred": -0.3712,
+          "target": null
+        },
+        {
+          "u": -0.65,
+          "pred": -0.3659,
+          "target": null
+        },
+        {
+          "u": -0.6,
+          "pred": -0.3605,
+          "target": null
+        },
+        {
+          "u": -0.55,
+          "pred": -0.355,
+          "target": null
+        },
+        {
+          "u": -0.5,
+          "pred": -0.3501,
+          "target": null
+        },
+        {
+          "u": -0.45,
+          "pred": -0.3457,
+          "target": null
+        },
+        {
+          "u": -0.4,
+          "pred": -0.3412,
+          "target": null
+        },
+        {
+          "u": -0.35,
+          "pred": -0.3366,
+          "target": null
+        },
+        {
+          "u": -0.3,
+          "pred": -0.3317,
+          "target": null
+        },
+        {
+          "u": -0.25,
+          "pred": -0.3268,
+          "target": null
+        },
+        {
+          "u": -0.2,
+          "pred": -0.3213,
+          "target": null
+        },
+        {
+          "u": -0.15,
+          "pred": -0.3158,
+          "target": null
+        },
+        {
+          "u": -0.1,
+          "pred": -0.3103,
+          "target": null
+        },
+        {
+          "u": -0.05,
+          "pred": -0.3048,
+          "target": null
+        },
+        {
+          "u": 0.0,
+          "pred": -0.2992,
+          "target": null
+        },
+        {
+          "u": 0.05,
+          "pred": -0.293,
+          "target": null
+        },
+        {
+          "u": 0.1,
+          "pred": -0.2923,
+          "target": null
+        },
+        {
+          "u": 0.15,
+          "pred": -0.2925,
+          "target": null
+        },
+        {
+          "u": 0.2,
+          "pred": -0.2928,
+          "target": null
+        },
+        {
+          "u": 0.25,
+          "pred": -0.2932,
+          "target": null
+        },
+        {
+          "u": 0.3,
+          "pred": -0.2936,
+          "target": null
+        },
+        {
+          "u": 0.35,
+          "pred": -0.2941,
+          "target": null
+        },
+        {
+          "u": 0.4,
+          "pred": -0.2946,
+          "target": null
+        },
+        {
+          "u": 0.45,
+          "pred": -0.2953,
+          "target": null
+        },
+        {
+          "u": 0.5,
+          "pred": -0.2966,
+          "target": null
+        },
+        {
+          "u": 0.55,
+          "pred": -0.2986,
+          "target": null
+        },
+        {
+          "u": 0.6,
+          "pred": -0.3006,
+          "target": null
+        },
+        {
+          "u": 0.65,
+          "pred": -0.3027,
+          "target": null
+        },
+        {
+          "u": 0.7,
+          "pred": -0.3049,
+          "target": null
+        },
+        {
+          "u": 0.75,
+          "pred": -0.3072,
+          "target": null
+        },
+        {
+          "u": 0.8,
+          "pred": -0.3095,
+          "target": null
+        },
+        {
+          "u": 0.85,
+          "pred": -0.3118,
+          "target": null
+        },
+        {
+          "u": 0.9,
+          "pred": -0.3142,
+          "target": null
+        },
+        {
+          "u": 0.95,
+          "pred": -0.3164,
+          "target": null
+        },
+        {
+          "u": 1.0,
+          "pred": -0.3187,
+          "target": null
+        },
+        {
+          "u": 1.05,
+          "pred": -0.321,
+          "target": null
+        },
+        {
+          "u": 1.1,
+          "pred": -0.3232,
+          "target": null
+        },
+        {
+          "u": 1.15,
+          "pred": -0.3256,
+          "target": null
+        },
+        {
+          "u": 1.2,
+          "pred": -0.3279,
+          "target": null
+        },
+        {
+          "u": 1.25,
+          "pred": -0.3279,
+          "target": null
+        },
+        {
+          "u": 1.3,
+          "pred": -0.3279,
+          "target": null
+        },
+        {
+          "u": 1.35,
+          "pred": -0.3279,
+          "target": null
+        },
+        {
+          "u": 1.4,
+          "pred": -0.3279,
+          "target": null
+        },
+        {
+          "u": 1.45,
+          "pred": -0.3279,
+          "target": null
+        },
+        {
+          "u": 1.5,
+          "pred": -0.3279,
+          "target": null
+        }
+      ]
+    }
+  }
+}

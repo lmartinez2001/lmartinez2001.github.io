@@ -1,0 +1,130 @@
+{
+  "id": "teaser_eyeglasses",
+  "uid": "objaverse_xl-54c0f397ea6cf62ad81071f8f542d196da868ccfd482866397cbcd9c48e8dbfa",
+  "title": "Eyeglasses",
+  "subtitle": "Unseen Artiverse object: front frame + dual folding temples (1.000 gIoU, 0.4 deg AE)",
+  "glb": "gallery/teaser_eyeglasses.glb",
+  "clay_color": "#D9D4CC",
+  "normalization": {
+    "z_to_y": true,
+    "center_yup": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": 1.111111,
+    "bounds_min": [
+      -0.94893,
+      -0.26016,
+      -1.0
+    ],
+    "bounds_max": [
+      0.94893,
+      0.26016,
+      1.0
+    ]
+  },
+  "camera": {
+    "position": [
+      2.05,
+      1.15,
+      1.75
+    ],
+    "target": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fov": 36
+  },
+  "default_t": 0.65,
+  "fk_max_vertex_err": 2e-06,
+  "modes": {
+    "ours": {
+      "label": "Pantin",
+      "joints": [
+        {
+          "id": 0,
+          "name": "temple_left",
+          "node": "part_0",
+          "nodes": [
+            "part_0"
+          ],
+          "parent": 1,
+          "depth": 1,
+          "type": "revolute",
+          "axis": [
+            -0.005898,
+            -0.999982,
+            -0.000891
+          ],
+          "pivot": [
+            -0.921136,
+            0.157221,
+            0.821106
+          ],
+          "range": [
+            0.005899,
+            1.381414
+          ],
+          "color": "#0072B2",
+          "observed_q": 0.0
+        },
+        {
+          "id": 1,
+          "name": "frame",
+          "node": "part_1",
+          "nodes": [
+            "part_1"
+          ],
+          "parent": -1,
+          "depth": 0,
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ],
+          "color": "#E69F00",
+          "observed_q": 0.0
+        },
+        {
+          "id": 2,
+          "name": "temple_left",
+          "node": "part_2",
+          "nodes": [
+            "part_2"
+          ],
+          "parent": 1,
+          "depth": 1,
+          "type": "revolute",
+          "axis": [
+            0.00439,
+            0.999957,
+            0.008119
+          ],
+          "pivot": [
+            0.92016,
+            0.154733,
+            0.723254
+          ],
+          "range": [
+            0.004601,
+            1.467846
+          ],
+          "color": "#0072B2",
+          "observed_q": 0.0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "id": "teaser_dishwasher",
+  "uid": "Dishwasher054",
+  "title": "Dishwasher",
+  "subtitle": "Unseen Lightwheel object: drop-down door + 2 sliding wire racks (0.978 gIoU)",
+  "glb": "gallery/teaser_dishwasher.glb",
+  "clay_color": "#D9D4CC",
+  "normalization": {
+    "z_to_y": true,
+    "center_yup": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": 1.111111,
+    "bounds_min": [
+      -0.74834,
+      -1.0,
+      -0.76048
+    ],
+    "bounds_max": [
+      0.74834,
+      1.0,
+      0.76048
+    ]
+  },
+  "camera": {
+    "position": [
+      2.25,
+      1.35,
+      2.45
+    ],
+    "target": [
+      0.0,
+      -0.08,
+      0.15
+    ],
+    "fov": 36
+  },
+  "default_t": 0.65,
+  "modes": {
+    "ours": {
+      "label": "Pantin",
+      "joints": [
+        {
+          "id": 0,
+          "name": "body",
+          "node": "part_0",
+          "nodes": [
+            "part_0"
+          ],
+          "parent": -1,
+          "depth": 0,
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ],
+          "color": "#E69F00",
+          "observed_q": 0.0
+        },
+        {
+          "id": 1,
+          "name": "door",
+          "node": "part_1",
+          "nodes": [
+            "part_1"
+          ],
+          "parent": 0,
+          "depth": 1,
+          "type": "revolute",
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "pivot": [
+            -0.003619,
+            -1.079752,
+            0.575349
+          ],
+          "range": [
+            -0.026287,
+            1.586556
+          ],
+          "color": "#0072B2",
+          "observed_q": 0.0
+        },
+        {
+          "id": 2,
+          "name": "rack_0",
+          "node": "part_2",
+          "nodes": [
+            "part_2"
+          ],
+          "parent": 0,
+          "depth": 1,
+          "type": "prismatic",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.051436,
+            0.930299
+          ],
+          "color": "#009E73",
+          "observed_q": 0.0
+        },
+        {
+          "id": 3,
+          "name": "rack_1",
+          "node": "part_3",
+          "nodes": [
+            "part_3"
+          ],
+          "parent": 0,
+          "depth": 1,
+          "type": "prismatic",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.002268,
+            1.13158
+          ],
+          "color": "#D55E00",
+          "observed_q": 0.0
+        },
+        {
+          "id": 4,
+          "name": "static_4",
+          "node": "part_4",
+          "nodes": [
+            "part_4"
+          ],
+          "parent": 0,
+          "depth": 1,
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ],
+          "color": "#CC79A7",
+          "observed_q": 0.0
+        }
+      ]
+    }
+  }
+}

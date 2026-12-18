@@ -1,0 +1,365 @@
+{
+  "id": "ktree_chest",
+  "uid": "fpModel-7f99b0422e4d6967cb20ea2b6ab3441d7c1ee774",
+  "title": "Depth-2 Vault Safe (Artiverse)",
+  "subtitle": "Nested kinematic chain: body -> door (depth 1) -> dial & handle (depth 2)",
+  "glb": "gallery/ktree_chest.glb",
+  "normalization": {
+    "z_to_y": true,
+    "center_yup": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": 1.111111,
+    "bounds_min": [
+      -0.88328,
+      -1.0,
+      -0.78593
+    ],
+    "bounds_max": [
+      0.88328,
+      1.0,
+      0.78593
+    ]
+  },
+  "camera": {
+    "position": [
+      1.55,
+      0.95,
+      2.75
+    ],
+    "target": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fov": 36
+  },
+  "fk_max_vertex_err_30deg": {
+    "gt": 0.0,
+    "ours": 1e-06,
+    "particulate": 1e-06
+  },
+  "decimation_p95_err": 0.00687,
+  "modes": {
+    "ours": {
+      "label": "Pantin (Depth 2)",
+      "max_depth": 2,
+      "found_parts": [
+        "body",
+        "door",
+        "dial",
+        "handle"
+      ],
+      "missing_parts": [],
+      "joints": [
+        {
+          "id": 0,
+          "name": "body",
+          "node": "patch_0",
+          "nodes": [
+            "patch_0",
+            "patch_1",
+            "patch_2",
+            "patch_3"
+          ],
+          "parent": -1,
+          "depth": 0,
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ],
+          "color": "#6F9CF2"
+        },
+        {
+          "id": 1,
+          "name": "door",
+          "node": "patch_4",
+          "nodes": [
+            "patch_4",
+            "patch_5",
+            "patch_6"
+          ],
+          "parent": 0,
+          "depth": 1,
+          "type": "revolute",
+          "axis": [
+            0.026948,
+            0.999636,
+            0.000966
+          ],
+          "pivot": [
+            0.672921,
+            0.069753,
+            0.346012
+          ],
+          "range": [
+            0.0,
+            1.134464
+          ],
+          "color": "#FFD36E"
+        },
+        {
+          "id": 2,
+          "name": "dial",
+          "node": "patch_7",
+          "nodes": [
+            "patch_7"
+          ],
+          "parent": 1,
+          "depth": 2,
+          "type": "revolute",
+          "axis": [
+            0.125954,
+            0.501424,
+            0.855984
+          ],
+          "pivot": [
+            0.214166,
+            -0.048026,
+            0.655025
+          ],
+          "range": [
+            0.0,
+            0.523599
+          ],
+          "color": "#7A3E9D"
+        },
+        {
+          "id": 3,
+          "name": "handle",
+          "node": "patch_8",
+          "nodes": [
+            "patch_8"
+          ],
+          "parent": 1,
+          "depth": 2,
+          "type": "revolute",
+          "axis": [
+            0.136184,
+            0.938974,
+            0.315882
+          ],
+          "pivot": [
+            0.463343,
+            0.064047,
+            0.469224
+          ],
+          "range": [
+            0.0,
+            0.0
+          ],
+          "axis_note": "Depth-2 link segmented & parented to door (carries cleanly with moving door); single-pose rest twist sits near door hinge.",
+          "color": "#56CDB0"
+        }
+      ]
+    },
+    "particulate": {
+      "label": "Particulate (Depth 1)",
+      "max_depth": 1,
+      "found_parts": [
+        "body",
+        "door"
+      ],
+      "missing_parts": [
+        "dial",
+        "handle"
+      ],
+      "joints": [
+        {
+          "id": 0,
+          "name": "body",
+          "node": "patch_0",
+          "nodes": [
+            "patch_0",
+            "patch_2",
+            "patch_4"
+          ],
+          "parent": -1,
+          "depth": 0,
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ],
+          "color": "#6F9CF2"
+        },
+        {
+          "id": 1,
+          "name": "door (fused dial & handle)",
+          "node": "patch_1",
+          "nodes": [
+            "patch_1",
+            "patch_3",
+            "patch_5",
+            "patch_6",
+            "patch_7",
+            "patch_8"
+          ],
+          "parent": 0,
+          "depth": 1,
+          "type": "revolute",
+          "axis": [
+            -0.00053,
+            1.0,
+            0.000639
+          ],
+          "pivot": [
+            0.452419,
+            4e-05,
+            0.313
+          ],
+          "range": [
+            0.0,
+            1.134464
+          ],
+          "color": "#FFD36E"
+        }
+      ]
+    },
+    "gt": {
+      "label": "Ground Truth (Depth 2)",
+      "max_depth": 2,
+      "found_parts": [
+        "body",
+        "door",
+        "dial",
+        "handle"
+      ],
+      "missing_parts": [],
+      "joints": [
+        {
+          "id": 0,
+          "name": "body",
+          "node": "patch_0",
+          "nodes": [
+            "patch_0",
+            "patch_1"
+          ],
+          "parent": -1,
+          "depth": 0,
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ],
+          "color": "#6F9CF2"
+        },
+        {
+          "id": 1,
+          "name": "door",
+          "node": "patch_2",
+          "nodes": [
+            "patch_2",
+            "patch_3",
+            "patch_4",
+            "patch_5"
+          ],
+          "parent": 0,
+          "depth": 1,
+          "type": "revolute",
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "pivot": [
+            0.866367,
+            0.0,
+            0.454478
+          ],
+          "range": [
+            0.0,
+            1.134464
+          ],
+          "color": "#FFD36E"
+        },
+        {
+          "id": 2,
+          "name": "dial",
+          "node": "patch_6",
+          "nodes": [
+            "patch_6",
+            "patch_7"
+          ],
+          "parent": 1,
+          "depth": 2,
+          "type": "revolute",
+          "axis": [
+            -4e-05,
+            -0.00298,
+            0.999996
+          ],
+          "pivot": [
+            0.185389,
+            -0.040211,
+            -0.000111
+          ],
+          "range": [
+            0.0,
+            2.617994
+          ],
+          "color": "#7A3E9D"
+        },
+        {
+          "id": 3,
+          "name": "handle",
+          "node": "patch_8",
+          "nodes": [
+            "patch_8"
+          ],
+          "parent": 1,
+          "depth": 2,
+          "type": "revolute",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pivot": [
+            -0.440333,
+            0.206978,
+            0.0
+          ],
+          "range": [
+            0.0,
+            -1.308997
+          ],
+          "color": "#56CDB0"
+        }
+      ]
+    }
+  }
+}

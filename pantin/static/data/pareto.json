@@ -1,0 +1,500 @@
+{
+  "source": "paper/tables/comparison.tex, paper/tables/multipose.tex, research/results/raw/pareto/baselines.json, research/results/raw/mp_b1_table/",
+  "benchmarks": {
+    "lightwheel": {
+      "id": "lightwheel",
+      "title": "Lightwheel",
+      "subtitle": "243 unseen objects, 1,083 true movable joints (hardest benchmark)",
+      "n_joints": 1083,
+      "pantin_single": {
+        "name": "Pantin (1 pose)",
+        "group": "pantin",
+        "seconds": 6.74,
+        "jr10": 57.0,
+        "giou": 0.51,
+        "miou": 0.664,
+        "art": 0.482,
+        "ae": 26.0,
+        "gpu": "A40 (0.5 s forward + CPU clustering & refinement)",
+        "condition": "K"
+      },
+      "pantin_multipose": [
+        {
+          "n": 1,
+          "seconds": 6.74,
+          "jr10": 57.0,
+          "ae": 26.0,
+          "hin": 26.2
+        },
+        {
+          "n": 2,
+          "seconds": 8.41,
+          "jr10": 55.4,
+          "ae": 27.7,
+          "hin": 25.8
+        },
+        {
+          "n": 4,
+          "seconds": 11.11,
+          "jr10": 56.1,
+          "ae": 24.0,
+          "hin": 27.9
+        },
+        {
+          "n": 8,
+          "seconds": 16.55,
+          "jr10": 56.6,
+          "ae": 21.7,
+          "hin": 28.7
+        },
+        {
+          "n": 16,
+          "seconds": 27.43,
+          "jr10": 56.2,
+          "ae": 21.6,
+          "hin": 28.1
+        },
+        {
+          "n": 32,
+          "seconds": 49.1,
+          "jr10": 56.0,
+          "ae": 21.7,
+          "hin": 28.5
+        }
+      ],
+      "baselines": [
+        {
+          "name": "Particulate",
+          "group": "geometry",
+          "seconds": 3.06,
+          "jr10": 35.2,
+          "giou": 0.332,
+          "miou": 0.576,
+          "art": 0.305,
+          "ae": 20.9,
+          "gpu": "H100 NVL",
+          "api": false
+        },
+        {
+          "name": "FAMOS",
+          "group": "geometry",
+          "seconds": 0.481,
+          "jr10": 10.7,
+          "giou": 0.031,
+          "miou": 0.285,
+          "art": 0.027,
+          "ae": 54.2,
+          "gpu": "A40",
+          "api": false
+        },
+        {
+          "name": "PartField",
+          "group": "geometry",
+          "seconds": 4.55,
+          "jr10": 0.0,
+          "giou": 0.079,
+          "miou": 0.264,
+          "art": null,
+          "ae": null,
+          "gpu": "L40S",
+          "api": false
+        },
+        {
+          "name": "GRAM",
+          "group": "vlm",
+          "seconds": 182.7,
+          "jr10": 34.9,
+          "giou": 0.332,
+          "miou": 0.58,
+          "art": 0.313,
+          "ae": 13.1,
+          "gpu": "H100 NVL + external VLM API",
+          "api": true
+        },
+        {
+          "name": "URDF-Anything+",
+          "group": "vlm",
+          "seconds": 50.3,
+          "jr10": 9.0,
+          "giou": 0.05,
+          "miou": 0.378,
+          "art": 0.045,
+          "ae": 52.5,
+          "gpu": "L40S",
+          "api": false
+        },
+        {
+          "name": "URDF-Anything",
+          "group": "vlm",
+          "seconds": 118.5,
+          "jr10": 12.9,
+          "giou": 0.071,
+          "miou": 0.235,
+          "art": 0.06,
+          "ae": 58.1,
+          "gpu": "H100 NVL / L40S",
+          "api": false
+        },
+        {
+          "name": "PhysX-Anything",
+          "group": "vlm",
+          "seconds": 480.0,
+          "jr10": 26.9,
+          "giou": -0.06,
+          "miou": 0.305,
+          "art": -0.068,
+          "ae": 41.7,
+          "gpu": "H100 NVL / L40S",
+          "api": false
+        }
+      ],
+      "frontier": [
+        {
+          "seconds": 0.481,
+          "jr10": 10.7,
+          "name": "FAMOS"
+        },
+        {
+          "seconds": 3.06,
+          "jr10": 35.2,
+          "name": "Particulate"
+        },
+        {
+          "seconds": 6.74,
+          "jr10": 57.0,
+          "name": "Pantin"
+        }
+      ]
+    },
+    "partnet_test": {
+      "id": "partnet_test",
+      "title": "PartNet-Mobility",
+      "subtitle": "77 test objects, 166 true movable joints (in-domain)",
+      "n_joints": 166,
+      "pantin_single": {
+        "name": "Pantin (1 pose)",
+        "group": "pantin",
+        "seconds": 4.05,
+        "jr10": 90.4,
+        "giou": 0.927,
+        "miou": 0.936,
+        "art": 0.896,
+        "ae": 5.7,
+        "gpu": "A40 (0.5 s forward + CPU clustering & refinement)",
+        "condition": "K"
+      },
+      "pantin_multipose": [
+        {
+          "n": 1,
+          "seconds": 4.05,
+          "jr10": 90.4,
+          "ae": 5.7,
+          "hin": 53.9
+        },
+        {
+          "n": 2,
+          "seconds": 5.37,
+          "jr10": 92.8,
+          "ae": 2.7,
+          "hin": 58.8
+        },
+        {
+          "n": 4,
+          "seconds": 8.03,
+          "jr10": 95.2,
+          "ae": 0.6,
+          "hin": 63.7
+        },
+        {
+          "n": 8,
+          "seconds": 13.37,
+          "jr10": 95.2,
+          "ae": 0.6,
+          "hin": 69.6
+        },
+        {
+          "n": 16,
+          "seconds": 24.04,
+          "jr10": 95.2,
+          "ae": 0.6,
+          "hin": 67.6
+        },
+        {
+          "n": 32,
+          "seconds": 45.32,
+          "jr10": 95.2,
+          "ae": 0.6,
+          "hin": 69.6
+        }
+      ],
+      "baselines": [
+        {
+          "name": "Particulate",
+          "group": "geometry",
+          "seconds": 3.67,
+          "jr10": 99.4,
+          "giou": 0.88,
+          "miou": 0.884,
+          "art": 0.843,
+          "ae": 0.1,
+          "gpu": "H100 NVL",
+          "api": false
+        },
+        {
+          "name": "FAMOS",
+          "group": "geometry",
+          "seconds": 0.481,
+          "jr10": 25.3,
+          "giou": 0.299,
+          "miou": 0.477,
+          "art": 0.292,
+          "ae": 48.0,
+          "gpu": "A40",
+          "api": false
+        },
+        {
+          "name": "PartField",
+          "group": "geometry",
+          "seconds": 1.15,
+          "jr10": 0.0,
+          "giou": 0.183,
+          "miou": 0.361,
+          "art": null,
+          "ae": null,
+          "gpu": "L40S",
+          "api": false
+        },
+        {
+          "name": "GRAM",
+          "group": "vlm",
+          "seconds": 182.1,
+          "jr10": 28.3,
+          "giou": 0.408,
+          "miou": 0.637,
+          "art": 0.402,
+          "ae": 10.0,
+          "gpu": "H100 NVL + external VLM API",
+          "api": true
+        },
+        {
+          "name": "URDF-Anything+",
+          "group": "vlm",
+          "seconds": 82.6,
+          "jr10": 26.5,
+          "giou": 0.357,
+          "miou": 0.565,
+          "art": 0.347,
+          "ae": 37.3,
+          "gpu": "L40S",
+          "api": false
+        },
+        {
+          "name": "URDF-Anything",
+          "group": "vlm",
+          "seconds": 158.7,
+          "jr10": 39.2,
+          "giou": 0.319,
+          "miou": 0.392,
+          "art": 0.312,
+          "ae": 31.6,
+          "gpu": "H100 NVL / L40S",
+          "api": false
+        },
+        {
+          "name": "PhysX-Anything",
+          "group": "vlm",
+          "seconds": 509.0,
+          "jr10": 51.2,
+          "giou": 0.292,
+          "miou": 0.499,
+          "art": 0.282,
+          "ae": 20.7,
+          "gpu": "H100 NVL / L40S",
+          "api": false
+        }
+      ],
+      "frontier": [
+        {
+          "seconds": 0.481,
+          "jr10": 25.3,
+          "name": "FAMOS"
+        },
+        {
+          "seconds": 3.67,
+          "jr10": 99.4,
+          "name": "Particulate"
+        }
+      ]
+    },
+    "acd_test": {
+      "id": "acd_test",
+      "title": "ACD",
+      "subtitle": "135 unseen objects, 458 true movable joints",
+      "n_joints": 458,
+      "pantin_single": {
+        "name": "Pantin (1 pose)",
+        "group": "pantin",
+        "seconds": 6.23,
+        "jr10": 34.5,
+        "giou": 0.638,
+        "miou": 0.733,
+        "art": 0.629,
+        "ae": 53.4,
+        "gpu": "A40 (0.5 s forward + CPU clustering & refinement)",
+        "condition": "K"
+      },
+      "pantin_multipose": [
+        {
+          "n": 1,
+          "seconds": 6.23,
+          "jr10": 34.5,
+          "ae": 53.4,
+          "hin": 68.5
+        },
+        {
+          "n": 2,
+          "seconds": 7.45,
+          "jr10": 34.3,
+          "ae": 53.6,
+          "hin": 70.7
+        },
+        {
+          "n": 4,
+          "seconds": 10.13,
+          "jr10": 52.6,
+          "ae": 30.0,
+          "hin": 77.3
+        },
+        {
+          "n": 8,
+          "seconds": 15.48,
+          "jr10": 58.7,
+          "ae": 23.2,
+          "hin": 79.0
+        },
+        {
+          "n": 16,
+          "seconds": 26.21,
+          "jr10": 60.0,
+          "ae": 21.2,
+          "hin": 76.2
+        },
+        {
+          "n": 32,
+          "seconds": 47.63,
+          "jr10": 59.8,
+          "ae": 21.4,
+          "hin": 77.3
+        }
+      ],
+      "baselines": [
+        {
+          "name": "Particulate",
+          "group": "geometry",
+          "seconds": 2.6,
+          "jr10": 30.1,
+          "giou": 0.345,
+          "miou": 0.542,
+          "art": 0.337,
+          "ae": 35.9,
+          "gpu": "H100 NVL",
+          "api": false
+        },
+        {
+          "name": "FAMOS",
+          "group": "geometry",
+          "seconds": 0.481,
+          "jr10": 12.4,
+          "giou": 0.133,
+          "miou": 0.372,
+          "art": 0.131,
+          "ae": 52.8,
+          "gpu": "A40",
+          "api": false
+        },
+        {
+          "name": "PartField",
+          "group": "geometry",
+          "seconds": 3.87,
+          "jr10": 0.0,
+          "giou": 0.284,
+          "miou": 0.438,
+          "art": null,
+          "ae": null,
+          "gpu": "L40S",
+          "api": false
+        },
+        {
+          "name": "GRAM",
+          "group": "vlm",
+          "seconds": 184.6,
+          "jr10": 44.3,
+          "giou": 0.434,
+          "miou": 0.604,
+          "art": 0.421,
+          "ae": 13.8,
+          "gpu": "H100 NVL + external VLM API",
+          "api": true
+        },
+        {
+          "name": "URDF-Anything+",
+          "group": "vlm",
+          "seconds": 39.8,
+          "jr10": 14.6,
+          "giou": 0.194,
+          "miou": 0.462,
+          "art": 0.191,
+          "ae": 50.6,
+          "gpu": "L40S",
+          "api": false
+        },
+        {
+          "name": "URDF-Anything",
+          "group": "vlm",
+          "seconds": 218.4,
+          "jr10": 14.0,
+          "giou": 0.172,
+          "miou": 0.289,
+          "art": 0.163,
+          "ae": 59.8,
+          "gpu": "H100 NVL / L40S",
+          "api": false
+        },
+        {
+          "name": "PhysX-Anything",
+          "group": "vlm",
+          "seconds": 624.0,
+          "jr10": 28.6,
+          "giou": 0.14,
+          "miou": 0.451,
+          "art": 0.135,
+          "ae": 32.2,
+          "gpu": "H100 NVL / L40S",
+          "api": false
+        }
+      ],
+      "frontier": [
+        {
+          "seconds": 0.481,
+          "jr10": 12.4,
+          "name": "FAMOS"
+        },
+        {
+          "seconds": 2.6,
+          "jr10": 30.1,
+          "name": "Particulate"
+        },
+        {
+          "seconds": 6.23,
+          "jr10": 34.5,
+          "name": "Pantin"
+        },
+        {
+          "seconds": 184.6,
+          "jr10": 44.3,
+          "name": "GRAM"
+        }
+      ]
+    }
+  }
+}

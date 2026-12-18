@@ -1,0 +1,169 @@
+{
+  "id": "teaser_cabinet",
+  "title": "Posed Kitchen Cabinet",
+  "subtitle": "Single non-rest point cloud -> triplane features -> parts, axes & barrier limits",
+  "glb": "gallery/teaser_cabinet.glb",
+  "has_vertex_feature_colors": true,
+  "clay_color": "#D9D4CC",
+  "appearance_modes": [
+    {
+      "id": "input",
+      "label": "Input Cloud",
+      "description": "Unlabelled posed 3D input (doors partially open)"
+    },
+    {
+      "id": "parts",
+      "label": "Articulated Rig",
+      "description": "Predicted rigid parts, hinge/slide axes, and barrier joint limits"
+    }
+  ],
+  "normalization": {
+    "z_to_y": true,
+    "center_yup": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": 1.111111,
+    "bounds_min": [
+      -0.93845,
+      -0.91788,
+      -1.0
+    ],
+    "bounds_max": [
+      0.93845,
+      0.91788,
+      1.0
+    ]
+  },
+  "camera": {
+    "position": [
+      -2.75,
+      1.35,
+      2.35
+    ],
+    "target": [
+      0.0,
+      -0.05,
+      0.0
+    ],
+    "fov": 36
+  },
+  "default_t": 0.72,
+  "fk_max_vertex_err": 1e-06,
+  "modes": {
+    "ours": {
+      "label": "Pantin",
+      "joints": [
+        {
+          "id": 0,
+          "name": "door_left",
+          "node": "part_0",
+          "nodes": [
+            "part_0"
+          ],
+          "parent": 1,
+          "depth": 1,
+          "type": "revolute",
+          "axis": [
+            -0.004791,
+            0.999988,
+            -0.000607
+          ],
+          "pivot": [
+            -0.080321,
+            -0.063787,
+            0.940326
+          ],
+          "range": [
+            -1.074282,
+            0.483099
+          ],
+          "color": "#009E73",
+          "observed_q": 0.0
+        },
+        {
+          "id": 1,
+          "name": "body",
+          "node": "part_1",
+          "nodes": [
+            "part_1"
+          ],
+          "parent": -1,
+          "depth": 0,
+          "type": "fixed",
+          "axis": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ],
+          "color": "#E69F00",
+          "observed_q": 0.0
+        },
+        {
+          "id": 2,
+          "name": "drawer",
+          "node": "part_2",
+          "nodes": [
+            "part_2"
+          ],
+          "parent": 1,
+          "depth": 1,
+          "type": "prismatic",
+          "axis": [
+            -0.999921,
+            -0.00614,
+            0.010939
+          ],
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            -0.098733,
+            0.564954
+          ],
+          "color": "#0072B2",
+          "observed_q": 0.0
+        },
+        {
+          "id": 3,
+          "name": "door_right",
+          "node": "part_3",
+          "nodes": [
+            "part_3"
+          ],
+          "parent": 1,
+          "depth": 1,
+          "type": "revolute",
+          "axis": [
+            0.002955,
+            -0.999992,
+            0.002544
+          ],
+          "pivot": [
+            -0.016087,
+            -0.058411,
+            -0.975293
+          ],
+          "range": [
+            -1.396369,
+            0.147256
+          ],
+          "color": "#D55E00",
+          "observed_q": 0.0
+        }
+      ]
+    }
+  }
+}
