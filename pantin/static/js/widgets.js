@@ -2509,12 +2509,6 @@
 
     await Promise.all([
       safeMount(
-        document.querySelector("#teaser-3d"),
-        initTeaser3D,
-        "static/images/teaser.webp",
-        "Pantin teaser overview"
-      ),
-      safeMount(
         document.querySelector("#hierarchy-explorer"),
         initHierarchyExplorer,
         "static/images/hier_finger_k4.webp",
