@@ -125,7 +125,7 @@ sup { top: -0.42em; }
   grid-column: 1;
   justify-self: end;
   margin-right: 1.25rem;
-  padding-top: 4.5rem;
+  padding-top: 2rem;
 }
 
 .section-nav nav {
@@ -203,10 +203,102 @@ sup { top: -0.42em; }
   .section-nav { display: none; }
 }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero Banner (Full-Bleed Animated Clay Background) ---------- */
+
+.hero-banner {
+  position: relative;
+  width: 100%;
+  min-height: clamp(600px, 86vh, 920px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: clamp(2.8rem, 6vh, 4.5rem) 1.5rem clamp(18rem, 40vh, 28rem);
+  background: #f3f5f7;
+  overflow: hidden;
+}
+
+.hero-bg-video {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: auto;
+  max-width: 100%;
+  height: 76%;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 100%),
+    linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 100%),
+    linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.hero-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 46%;
+  background: linear-gradient(to bottom, #f3f5f7 0%, rgba(243, 245, 247, 0.86) 58%, rgba(243, 245, 247, 0) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-banner::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 68px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, var(--bg) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-banner-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-banner .pill-btn:not(.pill-btn-primary) {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.hero-banner .pill-btn:not(.pill-btn-primary):hover {
+  background: #ffffff;
+}
+
+@media (max-width: 720px) {
+  .hero-banner {
+    min-height: 520px;
+    padding: 2.25rem 1.1rem 14rem;
+  }
+  .hero-bg-video {
+    width: 100%;
+    height: auto;
+    max-height: 58%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg-video {
+    opacity: 0;
+  }
+  .hero-banner {
+    background: #f3f5f7 url('../videos/hero_bg_poster.webp') center bottom / auto 76% no-repeat;
+  }
+}
 
 .hero-body {
-  padding: 4rem 0 1.25rem;
+  padding: 0.75rem 0 1.25rem;
 }
 
 .publication-title {
@@ -344,7 +436,7 @@ sup { top: -0.42em; }
 
 .teaser-wrap {
   width: 100%;
-  margin-top: 2rem;
+  margin-top: 1.25rem;
 }
 
 /* ---------- Surflo-Style Thesis Manifesto & Collapsed Abstract ---------- */
