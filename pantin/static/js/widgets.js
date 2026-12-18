@@ -546,29 +546,10 @@
             )
             .join("")}
         </div>
-
-        <div class="slim-ctrl-bar" data-teaser-ctrlbar>
-          <button type="button" class="pantin-3d-play-btn" data-teaser-play aria-pressed="false" aria-label="Play articulation loop">
-            ${SVG_ICONS.play}
-          </button>
-          <label for="pantin-teaser-slider" class="pantin-3d-slider-label">Articulate</label>
-          <input id="pantin-teaser-slider" class="pantin-range" type="range" min="0" max="1" step="0.005" value="${startT}" aria-label="Articulation amount across all teaser objects">
-        </div>
       </div>
     `;
 
-    const playBtn = container.querySelector("[data-teaser-play]");
-    const slider = container.querySelector("#pantin-teaser-slider");
-
     const artViewers = [];
-    let isPlaying = false;
-
-    function setPlayUi(on) {
-      isPlaying = on;
-      playBtn.setAttribute("aria-pressed", String(on));
-      playBtn.setAttribute("aria-label", on ? "Pause articulation loop" : "Play articulation loop");
-      playBtn.innerHTML = on ? SVG_ICONS.pause : SVG_ICONS.play;
-    }
 
     await Promise.all(
       items.map(async (item, idx) => {
@@ -614,12 +595,6 @@
         const outViewer = new v3d.ArticulatedRigViewer(vpOut, {
           playSpeed: 1.05,
           showAxes: true,
-          onProgressUpdate:
-            idx === 0
-              ? (t) => {
-                  slider.value = t.toFixed(3);
-                }
-              : null,
         });
 
         await Promise.all([
@@ -640,24 +615,8 @@
       })
     );
 
-    slider.addEventListener("input", () => {
-      if (isPlaying) {
-        artViewers.forEach((v) => v.setPlaying(false));
-        setPlayUi(false);
-      }
-      const t = Number(slider.value);
-      artViewers.forEach((v) => v.setSlider(t));
-    });
-
-    playBtn.addEventListener("click", () => {
-      const next = !isPlaying;
-      artViewers.forEach((v) => v.setPlaying(next));
-      setPlayUi(next);
-    });
-
     if (!v3d.prefersReducedMotion()) {
       artViewers.forEach((v) => v.setPlaying(true));
-      setPlayUi(true);
     }
   }
 
