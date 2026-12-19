@@ -52,7 +52,7 @@
   <title>PANTIN: Predicting 3D Articulations From Continuous Representations</title>
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="static/css/index.css?v=20261218c">
+  <link rel="stylesheet" href="static/css/index.css?v=20261219a">
   <link rel="stylesheet" href="static/css/animations.css?v=20261212l">
 
   <script type="importmap">
@@ -227,13 +227,22 @@
         <div class="container">
           <div class="sec-head">
             <span class="sec-num">01</span>
-            <h2>Motion during training, one static shape at test time</h2>
+            <h2>Training and inference</h2>
             <span class="sec-rule" aria-hidden="true"></span>
           </div>
+
+          <figure class="pipeline-video-frame">
+            <video autoplay loop muted playsinline preload="metadata"
+              poster="static/videos/pipeline_drone_poster.webp"
+              aria-label="Pantin pipeline animation: base 3D mesh to point cloud, exploded triplane, continuous PCA feature field, articulated part segmentation, twist-field velocity arrows, and articulated motion">
+              <source src="static/videos/pipeline_drone.mp4" type="video/mp4">
+            </video>
+          </figure>
+
           <p class="sec-lede">
             A single static pose is geometrically ambiguous on its own. <span class="brand-name">Pantin</span> resolves this
-            without semantic priors by seeing <strong>pairs of articulated poses during training</strong>—sculpting one
-            continuous 3D feature field from which parts, joint axes, and motion limits can be read from a single static shape.
+            without semantic priors by seeing <strong>pairs of articulated poses during training</strong>—deriving one
+            continuous 3D feature field, parametrized as a triplane, from which parts, joint axes, and motion limits can be read from a single static shape.
           </p>
 
           <!-- Two-Band Living Architecture Diagram (Training pose-pair contrast -> Single-pose readouts) -->

@@ -725,6 +725,22 @@ sup { top: -0.42em; }
   align-items: start;
 }
 
+.pipeline-video-frame {
+  margin: 0 0 1.5rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #f3f5f7;
+  border: 1px solid var(--border-color);
+}
+
+.pipeline-video-frame video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #f3f5f7;
+}
+
 .splat-item {
   margin: 0;
   background: #ffffff;
@@ -757,7 +773,23 @@ sup { top: -0.42em; }
     margin-inline: auto;
   }
 
-  .splat-item {
+  .pipeline-video-frame {
+  margin: 0 0 1.5rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #f3f5f7;
+  border: 1px solid var(--border-color);
+}
+
+.pipeline-video-frame video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #f3f5f7;
+}
+
+.splat-item {
     display: none;
   }
 
