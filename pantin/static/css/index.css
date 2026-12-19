@@ -726,19 +726,25 @@ sup { top: -0.42em; }
 }
 
 .pipeline-video-frame {
-  margin: 0 0 1.5rem;
-  border-radius: var(--radius);
-  overflow: hidden;
-  background: #f3f5f7;
-  border: 1px solid var(--border-color);
+  margin: 0.25rem 0 1.25rem;
+  background: var(--bg);
 }
 
 .pipeline-video-frame video {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
-  object-fit: cover;
-  background: #f3f5f7;
+  object-fit: contain;
+  background: var(--bg);
+  mix-blend-mode: multiply;
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 7%, #000 93%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 7%, #000 93%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-composite: intersect;
 }
 
 .splat-item {
@@ -774,19 +780,25 @@ sup { top: -0.42em; }
   }
 
   .pipeline-video-frame {
-  margin: 0 0 1.5rem;
-  border-radius: var(--radius);
-  overflow: hidden;
-  background: #f3f5f7;
-  border: 1px solid var(--border-color);
+  margin: 0.25rem 0 1.25rem;
+  background: var(--bg);
 }
 
 .pipeline-video-frame video {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
-  object-fit: cover;
-  background: #f3f5f7;
+  object-fit: contain;
+  background: var(--bg);
+  mix-blend-mode: multiply;
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 7%, #000 93%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 7%, #000 93%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-composite: intersect;
 }
 
 .splat-item {
